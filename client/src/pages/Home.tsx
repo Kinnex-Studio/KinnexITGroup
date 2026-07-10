@@ -297,7 +297,7 @@ export default function Home() {
       </section>
 
       {/* Partners & Technology */}
-      <section className="py-16 border-t border-teal/10">
+      <section className="py-20 border-t border-teal/10">
         <div className="container">
           <AnimatedSection>
             <div className="text-center mb-12">
@@ -308,26 +308,43 @@ export default function Home() {
                 We partner with industry leaders to deliver enterprise-grade solutions at SMB-friendly prices.
               </p>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center justify-items-center">
               {[
-                { name: "Veeam", role: "Backup & Recovery Partner" },
-                { name: "Synergy Wholesale", role: "Domain & Hosting" },
-                { name: "Microsoft", role: "365 & Azure" },
-                { name: "3CX", role: "Phone Systems" },
-                { name: "Ubiquiti", role: "Network Infrastructure" },
-                { name: "SentinelOne", role: "Endpoint Security" },
+                { name: "Veeam", role: "Backup & Recovery Partner", logo: "/manus-storage/veeam_logo_5fbba846.png", url: "https://www.veeam.com" },
+                { name: "Synergy Wholesale", role: "Domain & Hosting", logo: "/manus-storage/synergy_wholesale_logo_42de5805.png", url: "https://synergywholesale.com" },
+                { name: "Microsoft", role: "365 & Azure", logo: null, url: "https://www.microsoft.com" },
+                { name: "3CX", role: "Phone Systems", logo: "/manus-storage/3cx_logo_232f66da.png", url: "https://www.3cx.com" },
+                { name: "Ubiquiti", role: "Network Infrastructure", logo: "/manus-storage/ubiquiti_logo_5ab853de.png", url: "https://www.ui.com" },
+                { name: "SentinelOne", role: "Endpoint Security", logo: "/manus-storage/sentinelone_logo_f8c22ffe.png", url: "https://www.sentinelone.com" },
               ].map((partner, i) => (
-                <div
+                <a
                   key={i}
-                  className="group flex flex-col items-center gap-2 p-4 rounded-lg hover:bg-navy-surface/50 transition-all duration-300"
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center gap-3 p-5 rounded-xl border border-transparent hover:border-teal/20 hover:bg-navy-surface/60 backdrop-blur-sm transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_8px_30px_-12px_rgba(0,210,211,0.15)] w-full"
                 >
-                  <div className="w-16 h-16 rounded-lg bg-navy-surface/80 border border-border group-hover:border-teal/30 flex items-center justify-center transition-all duration-300">
-                    <span className="font-display font-bold text-xs text-white/80 group-hover:text-teal transition-colors text-center leading-tight px-1">
-                      {partner.name}
-                    </span>
+                  <div className="w-20 h-20 rounded-xl bg-white/5 border border-white/10 group-hover:border-teal/30 group-hover:bg-white/10 flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] overflow-hidden p-3">
+                    {partner.logo ? (
+                      <img
+                        src={partner.logo}
+                        alt={`${partner.name} logo`}
+                        className="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300 grayscale group-hover:grayscale-0"
+                      />
+                    ) : (
+                      <svg viewBox="0 0 23 23" className="w-10 h-10 opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+                        <path fill="#f25022" d="M1 1h10v10H1z"/>
+                        <path fill="#00a4ef" d="M1 12h10v10H1z"/>
+                        <path fill="#7fba00" d="M12 1h10v10H12z"/>
+                        <path fill="#ffb900" d="M12 12h10v10H12z"/>
+                      </svg>
+                    )}
                   </div>
-                  <span className="text-[11px] text-muted-foreground text-center">{partner.role}</span>
-                </div>
+                  <div className="text-center">
+                    <span className="block text-xs font-medium text-white/80 group-hover:text-white transition-colors duration-300">{partner.name}</span>
+                    <span className="block text-[10px] text-muted-foreground mt-0.5">{partner.role}</span>
+                  </div>
+                </a>
               ))}
             </div>
           </AnimatedSection>
