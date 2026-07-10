@@ -1,0 +1,51 @@
+name: Deploy Kinnex IT Group
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          clean: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@10
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build project
+        run: pnpm build
+
+      - name: Stop existing service
+        run: |
+          sudo systemctl stop kinnex-web 2>/dev/null || true
+
+      - name: Deploy to production directory
+        run: |
+          sudo mkdir -p /opt/kinnex-it-group
+          sudo rsync -av --delete dist/ /opt/kinnex-it-group/dist/
+          sudo rsync -av node_modules/ /opt/kinnex-it-group/node_modules/
+          sudo cp package.json /opt/kinnex-it-group/
+
+      - name: Start service
+        run: |
+          sudo systemctl start kinnex-web
+
+      - name: Verify deployment
+        run: |
+          sleep 3
+          curl -f http://localhost:3000 || echo "Warning: Site not responding on port 3000"
+          echo "✅ Deployment complete!"
