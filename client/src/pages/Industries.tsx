@@ -5,8 +5,8 @@ import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import {
   Phone,
-  ArrowRight,
   Building2,
+  ArrowRight,
   Heart,
   Calculator,
   Scale,
@@ -29,6 +29,7 @@ const industries = [
     description: "AFSL-compliant IT, cybersecurity, and Essential Eight alignment for Perth financial planners, advisers, and wealth management firms.",
     challenges: ["AFSL compliance requirements", "Client data protection", "Secure document sharing", "Multi-office connectivity"],
     solutions: ["Essential Eight maturity implementation", "Encrypted client portals", "Secure email & MFA enforcement", "Compliance audit reporting"],
+    link: "/industries/financial-services",
   },
   {
     icon: Heart,
@@ -36,6 +37,7 @@ const industries = [
     description: "Privacy-first IT support for Perth medical and allied health practices — from practice management software to secure patient data handling and telehealth infrastructure.",
     challenges: ["Patient data privacy (APPs)", "Practice software integration", "Telehealth infrastructure", "Medical device connectivity"],
     solutions: ["HIPAA/APP-compliant security", "Best Practice / Medical Director support", "Secure telehealth setup", "Network segmentation for medical devices"],
+    link: "/industries/healthcare",
   },
   {
     icon: Calculator,
@@ -123,6 +125,72 @@ const industries = [
   },
 ];
 
+interface Industry {
+  icon: any;
+  title: string;
+  description: string;
+  challenges: string[];
+  solutions: string[];
+  link?: string;
+}
+
+function IndustryCard({ industry }: { industry: Industry }) {
+  const content = (
+    <>
+      <industry.icon className="w-9 h-9 text-teal mb-4 group-hover:scale-110 transition-transform duration-300" />
+      <h3 className="font-display font-semibold text-lg text-white mb-2">{industry.title}</h3>
+      <p className="text-muted-foreground text-sm leading-relaxed mb-5">{industry.description}</p>
+      
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <h4 className="text-[11px] uppercase tracking-wider text-foreground/50 font-semibold mb-2">Challenges</h4>
+          <ul className="space-y-1.5">
+            {industry.challenges.map((c, ci) => (
+              <li key={ci} className="text-xs text-foreground/60 flex items-start gap-1.5">
+                <span className="text-red-400/70 mt-0.5">•</span>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className="text-[11px] uppercase tracking-wider text-foreground/50 font-semibold mb-2">Our Solutions</h4>
+          <ul className="space-y-1.5">
+            {industry.solutions.map((s, si) => (
+              <li key={si} className="text-xs text-foreground/60 flex items-start gap-1.5">
+                <span className="text-teal mt-0.5">•</span>
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {industry.link && (
+        <div className="mt-5 flex items-center gap-1 text-teal text-sm font-medium">
+          Learn more <ArrowRight className="w-3 h-3" />
+        </div>
+      )}
+    </>
+  );
+
+  if (industry.link) {
+    return (
+      <Link
+        href={industry.link}
+        className="group bg-card border border-border rounded-xl p-7 hover:border-teal/40 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 block"
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="group bg-card border border-border rounded-xl p-7 hover:border-teal/40 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1">
+      {content}
+    </div>
+  );
+}
+
 export default function Industries() {
   return (
     <div className="min-h-screen bg-background">
@@ -148,39 +216,7 @@ export default function Industries() {
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {industries.map((industry, i) => (
-              <div
-                key={i}
-                className="group bg-card border border-border rounded-xl p-7 hover:border-teal/40 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1"
-              >
-                <industry.icon className="w-9 h-9 text-teal mb-4 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="font-display font-semibold text-lg text-white mb-2">{industry.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5">{industry.description}</p>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <h4 className="text-[11px] uppercase tracking-wider text-foreground/50 font-semibold mb-2">Challenges</h4>
-                    <ul className="space-y-1.5">
-                      {industry.challenges.map((c, ci) => (
-                        <li key={ci} className="text-xs text-foreground/60 flex items-start gap-1.5">
-                          <span className="text-red-400/70 mt-0.5">•</span>
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="text-[11px] uppercase tracking-wider text-foreground/50 font-semibold mb-2">Our Solutions</h4>
-                    <ul className="space-y-1.5">
-                      {industry.solutions.map((s, si) => (
-                        <li key={si} className="text-xs text-foreground/60 flex items-start gap-1.5">
-                          <span className="text-teal mt-0.5">•</span>
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              <IndustryCard key={i} industry={industry} />
             ))}
           </div>
         </div>

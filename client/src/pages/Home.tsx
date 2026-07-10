@@ -316,6 +316,7 @@ export default function Home() {
                 { name: "3CX", role: "Phone Systems", logo: "/manus-storage/3cx_logo_232f66da.png", url: "https://www.3cx.com" },
                 { name: "Ubiquiti", role: "Network Infrastructure", logo: "/manus-storage/ubiquiti_logo_5ab853de.png", url: "https://www.ui.com" },
                 { name: "SentinelOne", role: "Endpoint Security", logo: "/manus-storage/sentinelone_logo_f8c22ffe.png", url: "https://www.sentinelone.com" },
+                { name: "Splashtop", role: "Remote Support", logo: "/manus-storage/splashtop_logo_19692e9c.png", url: "https://www.splashtop.com" },
               ].map((partner, i) => (
                 <a
                   key={i}

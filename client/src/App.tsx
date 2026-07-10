@@ -10,6 +10,8 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Pricing from "./pages/Pricing";
 import Industries from "./pages/Industries";
+import IndustryHealthcare from "./pages/IndustryHealthcare";
+import IndustryFinancial from "./pages/IndustryFinancial";
 
 
 function Router() {
@@ -21,6 +23,8 @@ function Router() {
       <Route path={"/contact"} component={Contact} />
       <Route path={"/pricing"} component={Pricing} />
       <Route path={"/industries"} component={Industries} />
+      <Route path={"/industries/healthcare"} component={IndustryHealthcare} />
+      <Route path={"/industries/financial-services"} component={IndustryFinancial} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

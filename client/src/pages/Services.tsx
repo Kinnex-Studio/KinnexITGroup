@@ -103,13 +103,13 @@ const services = [
       {
         icon: Monitor,
         title: "Managed IT Support",
-        desc: "We become your IT department. Proactive monitoring, unlimited remote helpdesk, scheduled onsite visits, and strategic IT planning — all included in one predictable monthly fee.",
-        features: ["Unlimited remote helpdesk", "24/7 system monitoring", "Scheduled onsite visits", "Monthly health reports", "Vendor management & liaison"],
+        desc: "We become your IT department. Proactive monitoring, unlimited remote helpdesk powered by Splashtop, scheduled onsite visits, and strategic IT planning — all included in one predictable monthly fee.",
+        features: ["Unlimited remote support (Splashtop)", "24/7 system monitoring", "Scheduled onsite visits", "Monthly health reports", "Vendor management & liaison"],
       },
       {
         icon: Wrench,
         title: "Ad-Hoc & Emergency Support",
-        desc: "On-demand help when technology lets you down — fast. No contract needed, no commitment. Call when you need us, pay only for the time we spend. Same-day response across metro Perth.",
+        desc: "On-demand help when technology lets you down — fast. Instant remote support via Splashtop session code — no pre-installed software needed. Same-day response across metro Perth.",
         features: ["No contract required", "Same-day response", "$165/hr (business hours)", "$250/hr (after-hours/emergency)", "Remote or onsite"],
       },
       {
