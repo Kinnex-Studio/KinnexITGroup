@@ -1,25 +1,336 @@
+import { useEffect, useRef } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { NetworkPulseHero, NetworkPulseBackground } from "@/components/NetworkPulse";
+import {
+  Shield,
+  Monitor,
+  Phone,
+  Wifi,
+  Globe,
+  Server,
+  Clock,
+  Users,
+  Award,
+  ArrowRight,
+  CheckCircle,
+} from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
- */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate-in");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div ref={ref} className={`opacity-0 translate-y-6 transition-all duration-700 ease-out [&.animate-in]:opacity-100 [&.animate-in]:translate-y-0 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        {/* Background */}
+        <div className="absolute inset-0">
+          <img
+            src="/manus-storage/kinnex_hero_bg_9042f583.png"
+            alt=""
+            className="w-full h-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/50" />
+        </div>
+        <NetworkPulseHero />
+
+        <div className="container relative z-10 pt-20">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-teal/30 bg-teal/5 mb-8">
+              <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
+              <span className="text-teal text-sm font-medium">Perth's One-Stop IT Partner</span>
+            </div>
+
+            <h1 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-tight text-white mb-6">
+              Your IT. Sorted.{" "}
+              <span className="text-teal">For good.</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-foreground/70 leading-relaxed max-w-2xl mb-10">
+              Managed IT support, cybersecurity, 3CX phone systems, network infrastructure, and web development — all from one team with 20 years of hands-on experience.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button
+                size="lg"
+                className="bg-teal text-navy-deep font-semibold text-base px-8 hover:bg-teal/90 active:scale-[0.97] transition-all duration-200"
+                asChild
+              >
+                <Link href="/pricing">
+                  See what's included
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-foreground/20 text-foreground hover:bg-foreground/5 font-medium text-base px-8"
+                asChild
+              >
+                <Link href="/contact">Talk to our team</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Bar */}
+      <section className="relative z-10 -mt-16">
+        <div className="container">
+          <div className="bg-navy-surface/80 backdrop-blur-xl border border-border rounded-xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: Clock, value: "20+", label: "Years Experience" },
+              { icon: Users, value: "100+", label: "Businesses Supported" },
+              { icon: Shield, value: "99.9%", label: "Uptime SLA" },
+              { icon: Award, value: "24/7", label: "Monitoring" },
+            ].map((stat, i) => (
+              <div key={i} className="text-center">
+                <stat.icon className="w-6 h-6 text-teal mx-auto mb-2" />
+                <div className="font-display font-bold text-2xl md:text-3xl text-white">{stat.value}</div>
+                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Overview */}
+      <section className="py-24 md:py-32 relative">
+        <NetworkPulseBackground />
+        <div className="container relative z-10">
+          <AnimatedSection>
+            <div className="max-w-2xl mb-16">
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">
+                Everything your business needs. <span className="text-teal">One phone call.</span>
+              </h2>
+              <p className="text-muted-foreground text-lg">
+                From setting up a brand-new office to managing enterprise infrastructure — we handle it all so you can focus on growing your business.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Monitor,
+                title: "Managed IT Support",
+                desc: "Proactive monitoring, helpdesk, and onsite support. We become your IT department.",
+                image: "/manus-storage/kinnex_services_cybersecurity_2c2f45ad.png",
+              },
+              {
+                icon: Shield,
+                title: "Cybersecurity",
+                desc: "Essential Eight aligned protection. EDR, email security, staff training, and incident response.",
+                image: null,
+              },
+              {
+                icon: Phone,
+                title: "3CX Phone Systems",
+                desc: "Enterprise VoIP without the enterprise price. Setup, hosting, and ongoing management.",
+                image: "/manus-storage/kinnex_services_voip_e9bdfb32.png",
+              },
+              {
+                icon: Wifi,
+                title: "Network & WiFi",
+                desc: "Site surveys, structured cabling, Ubiquiti/Meraki deployments, and ongoing management.",
+                image: "/manus-storage/kinnex_services_network_69c280a3.png",
+              },
+              {
+                icon: Globe,
+                title: "Domain & Email Setup",
+                desc: "Microsoft 365, domain registration, DNS, SPF/DKIM/DMARC — properly configured from day one.",
+                image: null,
+              },
+              {
+                icon: Server,
+                title: "Cloud & Infrastructure",
+                desc: "Azure, AWS, or hybrid — we design, migrate, and manage your cloud environment.",
+                image: null,
+              },
+            ].map((service, i) => (
+              <AnimatedSection key={i} className={`delay-${i * 100}`}>
+                <div className="group relative bg-card border border-border rounded-lg overflow-hidden hover:border-teal/50 transition-all duration-300 hover:-translate-y-1 h-full">
+                  {service.image && (
+                    <div className="h-40 overflow-hidden">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6">
+                    <service.icon className="w-8 h-8 text-teal mb-4" />
+                    <h3 className="font-display font-semibold text-lg text-white mb-2">{service.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
+                  </div>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+
+          <AnimatedSection className="mt-12 text-center">
+            <Button variant="outline" className="border-teal/30 text-teal hover:bg-teal/10" asChild>
+              <Link href="/services">
+                View all services
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Kinnex Studio CTA */}
+      <section className="py-16 bg-navy-surface/40 backdrop-blur-sm border-y border-teal/10">
+        <div className="container">
+          <AnimatedSection>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+              <div>
+                <h3 className="font-display font-bold text-2xl text-white mb-2">
+                  Need a website or custom software?
+                </h3>
+                <p className="text-muted-foreground">
+                  Our sister company <span className="text-teal font-medium">Kinnex Studio</span> builds websites, web apps, and bespoke software for businesses of all sizes.
+                </p>
+              </div>
+              <Button
+                className="bg-teal/10 border border-teal/30 text-teal hover:bg-teal/20 whitespace-nowrap"
+                asChild
+              >
+                <a href="https://kinnexstudio.com.au" target="_blank" rel="noopener noreferrer">
+                  Visit Kinnex Studio
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
+              </Button>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Why Kinnex */}
+      <section className="py-24 md:py-32 relative">
+        <NetworkPulseBackground className="opacity-50" />
+        <div className="container relative z-10">
+          <AnimatedSection>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-6">
+                  Why Perth businesses choose Kinnex
+                </h2>
+                <p className="text-muted-foreground text-lg mb-8">
+                  We're not a faceless call centre. We're a local team of senior engineers who know your name, your systems, and your business goals.
+                </p>
+                <ul className="space-y-4">
+                  {[
+                    "20+ years hands-on IT experience",
+                    "Transparent pricing — no hidden fees, no lock-in contracts",
+                    "Essential Eight cybersecurity alignment built in",
+                    "One phone number for everything: IT, phones, web, security",
+                    "Local Perth team with onsite support within the hour",
+                    "Part of the Kinnex Group — IT, Studio, and more",
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-teal mt-0.5 shrink-0" />
+                      <span className="text-foreground/80">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="relative">
+                <div className="bg-card/70 backdrop-blur-xl border border-teal/20 rounded-xl p-8 shadow-xl shadow-teal/5">
+                  <div className="text-center">
+                    <div className="font-display font-bold text-5xl text-teal mb-2">$110</div>
+                    <div className="text-muted-foreground text-sm mb-6">per user / month — starting from</div>
+                    <div className="space-y-3 text-left text-sm">
+                      {[
+                        "Unlimited remote support",
+                        "24/7 system monitoring",
+                        "Patch management",
+                        "Antivirus & email filtering",
+                        "Monthly reporting",
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-2 text-foreground/70">
+                          <CheckCircle className="w-4 h-4 text-teal shrink-0" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                    <Button className="w-full mt-6 bg-teal text-navy-deep font-semibold hover:bg-teal/90" asChild>
+                      <Link href="/pricing">View all plans</Link>
+                    </Button>
+                  </div>
+                </div>
+                {/* Decorative glow */}
+                <div className="absolute -inset-4 bg-teal/5 rounded-2xl blur-xl -z-10" />
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-gradient-to-br from-navy-surface to-navy-deep border-t border-border">
+        <div className="container text-center">
+          <AnimatedSection>
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">
+              Ready to sort your IT?
+            </h2>
+            <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
+              Book a free 30-minute consultation. We'll review your setup and show you exactly how we can help.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                size="lg"
+                className="bg-teal text-navy-deep font-semibold text-base px-8 hover:bg-teal/90 active:scale-[0.97]"
+                asChild
+              >
+                <Link href="/contact">Book a free consultation</Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-foreground/20 text-foreground hover:bg-foreground/5"
+                asChild
+              >
+                <a href="tel:1300KINNEX">
+                  <Phone className="w-4 h-4 mr-2" />
+                  1300 KINNEX
+                </a>
+              </Button>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }
