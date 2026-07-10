@@ -265,9 +265,9 @@ export default function Services() {
               <Link href="/contact">Book a free assessment</Link>
             </Button>
             <Button size="lg" variant="outline" className="border-foreground/20 text-foreground" asChild>
-              <a href="tel:1300KINNEX">
+              <a href="tel:1300744908">
                 <Phone className="w-4 h-4 mr-2" />
-                1300 KINNEX
+                1300 744 908
               </a>
             </Button>
           </div>

@@ -376,9 +376,9 @@ export default function Home() {
                 className="border-foreground/20 text-foreground hover:bg-foreground/5"
                 asChild
               >
-                <a href="tel:1300KINNEX">
+                <a href="tel:1300744908">
                   <Phone className="w-4 h-4 mr-2" />
-                  1300 KINNEX
+                  1300 744 908
                 </a>
               </Button>
             </div>

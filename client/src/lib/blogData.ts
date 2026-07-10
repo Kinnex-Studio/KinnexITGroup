@@ -201,7 +201,7 @@ We specialise in implementing the Essential Eight for Perth healthcare practices
 
 We understand practice management software, patient data obligations, and the reality of running a busy clinic. We won't break your systems or disrupt your workflow.
 
-**Book a free Essential Eight assessment:** [Contact us](/contact) or call 1300 KINNEX.`,
+**Book a free Essential Eight assessment:** [Contact us](/contact) or call 1300 744 908.`,
   },
   {
     slug: "3cx-phone-system-guide-perth-business",
@@ -259,7 +259,7 @@ We handle the entire process:
 
 Book a free phone system assessment with Kinnex IT Group. We'll review your current setup, show you what 3CX can do, and provide a clear quote — no obligation.
 
-[Contact us](/contact) or call 1300 KINNEX.`,
+[Contact us](/contact) or call 1300 744 908.`,
   },
   {
     slug: "veeam-backup-strategy-small-business",
@@ -574,7 +574,7 @@ We secure remote and hybrid Perth businesses every day:
 
 All included in our Kinnex Complete and Kinnex Secure plans.
 
-**Book a free remote work security assessment:** [Contact us](/contact) or call 1300 KINNEX.`,
+**Book a free remote work security assessment:** [Contact us](/contact) or call 1300 744 908.`,
   },
   {
     slug: "why-local-it-support-matters-perth",

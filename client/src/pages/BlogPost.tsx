@@ -91,7 +91,7 @@ export default function BlogPost() {
                     <Link href="/contact">Book free assessment</Link>
                   </Button>
                   <Button variant="outline" className="border-foreground/20 text-foreground" asChild>
-                    <a href="tel:1300KINNEX">1300 KINNEX</a>
+                    <a href="tel:1300744908">1300 744 908</a>
                   </Button>
                 </div>
               </div>

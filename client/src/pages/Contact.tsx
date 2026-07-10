@@ -123,7 +123,7 @@ export default function Contact() {
                     <Phone className="w-5 h-5 text-teal" />
                     <div>
                       <p className="text-sm text-muted-foreground">Phone</p>
-                      <a href="tel:1300KINNEX" className="text-white font-medium hover:text-teal transition-colors">1300 KINNEX</a>
+                      <a href="tel:1300744908" className="text-white font-medium hover:text-teal transition-colors">1300 744 908</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
