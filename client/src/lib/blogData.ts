@@ -1,4 +1,4 @@
-import { Shield, Wifi, Cloud, Phone, Monitor, Lock } from "lucide-react";
+import { Shield, Wifi, Cloud, Phone, Monitor, Lock, MapPin, Laptop, KeyRound } from "lucide-react";
 
 export interface BlogPost {
   slug: string;
@@ -318,5 +318,361 @@ Veeam backup is included in our Kinnex Complete and Kinnex Secure managed servic
 
 [Contact us](/contact) for a backup assessment — we'll check what you have, identify gaps, and show you what proper protection looks like.`,
   },
-];
+  {
+    slug: "how-to-choose-managed-it-provider-perth",
+    title: "How to Choose a Managed IT Provider in Perth: The 2026 Checklist",
+    excerpt: "Not all IT providers are equal. Here's a practical checklist for Perth business owners evaluating managed service providers — what to look for, what to avoid, and the questions most people forget to ask.",
+    category: "Local IT Support",
+    date: "3 July 2026",
+    readTime: "9 min read",
+    icon: MapPin,
+    content: `## Why Choosing the Right IT Provider Matters
 
+Your IT provider isn't just a vendor — they hold the keys to your business. They have access to your data, your email, your financial systems, and your client records. Choosing the wrong one can mean downtime, data loss, or worse — a breach that damages your reputation.
+
+Perth has over 200 managed service providers ranging from one-person operations to national corporations. Here's how to separate the professionals from the pretenders.
+
+---
+
+## The Essential Checklist
+
+### 1. Local Presence & Response Times
+
+**Ask:** "Where is your team based? What's your average response time for critical issues?"
+
+Perth's isolation means remote-only providers often can't deliver when it counts. Look for:
+- Office in Perth metro area
+- Guaranteed response times in the SLA (not just "best effort")
+- On-site support available same-day for critical issues
+- After-hours emergency support with a real person answering
+
+---
+
+### 2. Transparent Pricing
+
+**Ask:** "Can you give me a fixed monthly price per user? What's included and what's extra?"
+
+The most common complaint about IT providers is surprise bills. Look for:
+- Published or clearly documented pricing (per-user/month is the standard)
+- A clear list of what's included vs. what's an add-on
+- No long-term lock-in contracts (month-to-month shows confidence)
+- Transparent project pricing for one-off work
+
+**Red flags:** "We'll need to do an assessment before we can quote" (for basic services), minimum 3-year contracts, vague inclusions like "reasonable support."
+
+---
+
+### 3. Security Credentials
+
+**Ask:** "Are you aligned to the Essential Eight? What security certifications do you hold?"
+
+Your IT provider's security posture directly affects yours. Look for:
+- Essential Eight alignment (at minimum Level 1)
+- Cyber insurance (ask to see the certificate)
+- Security-specific certifications (ISO 27001, SOC 2)
+- A documented incident response plan
+
+---
+
+### 4. Proactive vs. Reactive
+
+**Ask:** "What do you do to prevent problems before they happen?"
+
+A good IT provider should be preventing issues, not just fixing them. Look for:
+- 24/7 monitoring and alerting
+- Automated patch management
+- Regular health checks and reporting
+- Quarterly business reviews (QBRs)
+- Proactive hardware lifecycle management
+
+---
+
+### 5. Scalability & Breadth of Services
+
+**Ask:** "Can you handle everything — phones, network, security, cloud, and web — or will I need multiple vendors?"
+
+A true one-stop-shop means one number to call and no gaps between services. Look for:
+- Managed IT support (helpdesk, on-site, remote)
+- Cybersecurity (Essential Eight, endpoint protection)
+- Phone systems (3CX, VoIP)
+- Network infrastructure (Wi-Fi, switches, firewalls)
+- Cloud services (Microsoft 365, Azure, AWS)
+- Backup & disaster recovery (Veeam)
+- Web development and hosting
+
+---
+
+### 6. Client References & Track Record
+
+**Ask:** "Can I speak to two or three clients in a similar industry to mine?"
+
+Any provider can make promises on their website. Real clients will tell you what it's actually like. Look for:
+- Willing to provide references
+- Google reviews above 4.5 stars
+- Case studies from businesses your size
+- Longevity — how long have their clients stayed?
+
+---
+
+### 7. Onboarding & Transition Process
+
+**Ask:** "What does the first 30 days look like?"
+
+Switching IT providers is stressful. A professional MSP will have:
+- Documented onboarding checklist
+- Full network audit in the first week
+- Password and credential handover process
+- Communication plan for your staff
+
+---
+
+## Questions Most People Forget to Ask
+
+1. **"Who owns our data if we leave?"** — Ensure you retain full ownership.
+2. **"What happens if your business closes?"** — Ask about their continuity plan.
+3. **"How do you handle staff turnover?"** — High turnover means constant re-explaining.
+4. **"What's your escalation path?"** — Know who to call when the helpdesk can't solve it.
+5. **"Do you have cyber insurance?"** — If they cause a breach, can they cover damages?
+
+---
+
+## Why Perth Businesses Choose Kinnex IT Group
+
+We built Kinnex IT Group specifically to address the gaps in the Perth MSP market:
+
+- **Transparent pricing** — published rates, no surprises, month-to-month
+- **Local team** — based in Perth, on-site same-day for critical issues
+- **One-stop-shop** — IT, security, phones, network, web, and software under one roof
+- **20+ years experience** — we've seen it all and fixed it all
+- **Essential Eight aligned** — security built into everything we do
+
+**Ready to compare?** [Book a free IT assessment](/contact) — no obligation, no pressure.`,
+  },
+  {
+    slug: "remote-work-security-checklist-perth-smb",
+    title: "The Remote Work Security Checklist Every Perth SMB Needs in 2026",
+    excerpt: "Hybrid and remote work are here to stay. But most Perth businesses haven't updated their security to match. Here's a practical checklist to protect your team, data, and clients — wherever your staff are working from.",
+    category: "Cybersecurity",
+    date: "28 June 2026",
+    readTime: "10 min read",
+    icon: Laptop,
+    content: `## Remote Work Changed Everything — Except Most Security Policies
+
+Three years after the pandemic normalised remote work, most Perth SMBs still operate with security policies designed for an office-only world. Staff are accessing client data from home Wi-Fi, personal devices, and coffee shop networks — often without any additional protection.
+
+The result? A 67% increase in successful phishing attacks against remote workers, and a growing number of data breaches traced back to unsecured home networks.
+
+---
+
+## Device Security
+
+### Company-Managed Devices
+
+- All laptops enrolled in Microsoft Intune or equivalent MDM
+- Full-disk encryption enabled (BitLocker for Windows, FileVault for Mac)
+- Automatic screen lock after 5 minutes of inactivity
+- Local admin rights removed from all standard users
+- Endpoint Detection & Response (EDR) installed and monitored
+- Automatic OS and application patching enabled
+- Remote wipe capability configured and tested
+
+### Personal Devices (BYOD)
+
+- Conditional access policies restrict what personal devices can access
+- Company data isolated in managed apps (Microsoft 365 MAM policies)
+- Minimum device requirements enforced (OS version, encryption, PIN)
+- Clear BYOD policy signed by all staff
+
+---
+
+## Network Security
+
+### Home Network Basics
+
+- Staff instructed to change default router passwords
+- WPA3 (or minimum WPA2) encryption required on home Wi-Fi
+- VPN or Zero Trust Network Access (ZTNA) required for company resources
+- Split tunnelling disabled — all traffic routes through company security stack
+
+### Public Networks
+
+- Policy: never connect to public Wi-Fi without VPN active
+- Always-on VPN configured on company devices
+- Mobile hotspot provided as alternative to public Wi-Fi
+- DNS filtering active regardless of network location
+
+---
+
+## Identity & Access
+
+### Multi-Factor Authentication (MFA)
+
+- MFA enabled on ALL cloud services (Microsoft 365, CRM, accounting)
+- Authenticator app preferred over SMS (SIM-swap resistant)
+- Hardware security keys issued for admin accounts
+- MFA fatigue protection enabled (number matching)
+
+### Password & Access Policies
+
+- Company password manager deployed (1Password, Keeper, or Bitwarden)
+- Privileged accounts separated from daily-use accounts
+- Access reviews conducted quarterly
+- Immediate access revocation process for departing staff
+- Conditional access: block logins from unexpected countries
+
+---
+
+## Data Protection
+
+### Cloud Storage & Sharing
+
+- Company data stored in approved platforms only (OneDrive, SharePoint)
+- External sharing restricted or requiring approval
+- Sensitivity labels applied to confidential documents
+- Data Loss Prevention (DLP) policies active
+- Personal cloud storage blocked for work data
+
+### Email Security
+
+- Advanced threat protection enabled (Safe Links, Safe Attachments)
+- External email banner displayed on all inbound external emails
+- DMARC, DKIM, and SPF configured and enforced
+- Phishing simulation training conducted quarterly
+
+---
+
+## Communication Security
+
+- Company-approved platforms only (Teams, 3CX) — no personal WhatsApp for work
+- Meeting passwords/lobby enabled by default
+- 3CX mobile app deployed for business calls (keeps personal number private)
+- Retention policies set for compliance requirements
+
+---
+
+## Quick-Start Priority List
+
+If you can only do five things this week:
+
+1. **Enable MFA everywhere** — biggest single risk reduction
+2. **Deploy endpoint protection** (EDR) on all devices
+3. **Enable full-disk encryption** on all laptops
+4. **Set up a password manager** for the whole team
+5. **Configure conditional access** to block logins from unexpected locations
+
+---
+
+## How Kinnex IT Group Helps
+
+We secure remote and hybrid Perth businesses every day:
+
+1. **Assessment** — We audit your current remote work security posture
+2. **Gap analysis** — Clear report showing risks and priorities
+3. **Implementation** — We deploy the tools and policies
+4. **Training** — Staff security awareness training tailored to your industry
+5. **Ongoing monitoring** — 24/7 alerting and response, wherever your team works
+
+All included in our Kinnex Complete and Kinnex Secure plans.
+
+**Book a free remote work security assessment:** [Contact us](/contact) or call 1300 KINNEX.`,
+  },
+  {
+    slug: "why-local-it-support-matters-perth",
+    title: "Why Local IT Support Still Matters: The Case for Perth-Based Providers",
+    excerpt: "In an era of remote everything, here's why having a local IT partner in Perth delivers better outcomes than offshore helpdesks or eastern-states providers — especially when things go wrong.",
+    category: "Local IT Support",
+    date: "21 June 2026",
+    readTime: "7 min read",
+    icon: KeyRound,
+    content: `## The Allure of Cheap Remote Support
+
+It's tempting. A provider on the east coast — or overseas — offers managed IT at half the price of a local Perth company. They promise 24/7 support, instant response times, and enterprise-grade tools. On paper, it looks like a no-brainer.
+
+Then your internet goes down. Or a staff member's laptop dies before a critical presentation. Or you need someone to set up a new office. Suddenly, "remote-first" feels a lot like "remote-only."
+
+---
+
+## The Perth Factor
+
+Perth is unique in Australia. We're the most isolated capital city in the world — closer to Singapore than Sydney. This creates specific challenges that eastern-states providers cannot address:
+
+### 1. Same-Day On-Site Support
+
+When your server crashes, you need someone physically present. A local Perth provider can have a technician at your door within hours — not days.
+
+**Real scenario:** A Perth accounting firm's server failed at 7am during tax season. Their Melbourne-based provider couldn't get someone on-site until the next day. They lost an entire day of billable work for 15 staff — roughly $18,000 in productivity. A local provider would have had someone on-site by 9am.
+
+---
+
+### 2. Understanding Local Infrastructure
+
+Perth's internet infrastructure is different from the eastern states. A local provider understands:
+- Which NBN plans actually deliver advertised speeds in your suburb
+- The best business-grade internet options for your area
+- Latency implications for cloud services hosted in Sydney
+- Local carrier redundancy options for business continuity
+
+---
+
+### 3. Timezone Alignment
+
+Perth operates on AWST (UTC+8) — two to three hours behind the eastern states:
+- Eastern-states providers often have reduced staffing during Perth's afternoon
+- Critical issues at 4pm Perth time hit when east-coast teams are winding down
+- Scheduled maintenance "after hours" in Sydney is often during Perth business hours
+
+A Perth-based provider works your hours and schedules maintenance when YOUR office is empty.
+
+---
+
+### 4. Local Vendor Relationships
+
+Need a new firewall deployed urgently? A local provider has relationships with Perth distributors and can often get hardware same-day. An interstate provider needs to ship — adding days to critical projects.
+
+---
+
+### 5. Face-to-Face Relationships
+
+Technology is personal. Your IT provider has access to your most sensitive business data. You should be able to sit across a table from them and build genuine trust. Regular face-to-face meetings mean better understanding of your business, faster resolution of complex issues, and stronger accountability.
+
+---
+
+## The Real Cost Comparison
+
+| Factor | Local Provider | Remote-Only Provider |
+|--------|---------------|---------------------|
+| Monthly fee | $150-$220/user | $80-$120/user |
+| On-site response | Same-day | 2-5 business days |
+| Hardware deployment | Same-day | 3-7 days (shipping) |
+| After-hours emergency | Local tech available | Phone support only |
+| Downtime cost per hour | Minimal | $1,000-$5,000+ |
+| Annual downtime events | ~2-3 (quickly resolved) | ~5-8 (slow resolution) |
+| Hidden costs (downtime) | ~$2,000/year | ~$15,000-$40,000/year |
+
+**The "cheap" provider often costs more when you factor in downtime, lost productivity, and delayed resolutions.**
+
+---
+
+## What to Look for in a Perth IT Provider
+
+1. **Physical office in Perth** — not a virtual address
+2. **Local technicians** — not contractors flown in from interstate
+3. **Same-day on-site SLA** — guaranteed in writing
+4. **After-hours local support** — a real person in Perth answering
+5. **Local references** — Perth businesses you can call and verify
+6. **Community involvement** — local business networks and sponsorships
+
+---
+
+## Kinnex IT Group: Built for Perth
+
+We're not a franchise. We're not a national chain with a Perth "office" that's really just a phone number. We're a Perth-based IT company built by people who've supported Perth businesses for over 20 years.
+
+- **Local team** — our technicians live and work in Perth
+- **Same-day on-site** — guaranteed for critical issues
+- **One-stop-shop** — IT, security, phones, network, web — all from one local team
+- **Month-to-month** — no lock-in contracts
+
+**Ready to switch to local?** [Book a free IT assessment](/contact) — we'll review your current setup and show you what proper Perth-based support looks like.`,
+  },
+];
