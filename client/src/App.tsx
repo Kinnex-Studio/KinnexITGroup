@@ -12,6 +12,8 @@ import Pricing from "./pages/Pricing";
 import Industries from "./pages/Industries";
 import IndustryHealthcare from "./pages/IndustryHealthcare";
 import IndustryFinancial from "./pages/IndustryFinancial";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 
 
 function Router() {
@@ -25,6 +27,8 @@ function Router() {
       <Route path={"/industries"} component={Industries} />
       <Route path={"/industries/healthcare"} component={IndustryHealthcare} />
       <Route path={"/industries/financial-services"} component={IndustryFinancial} />
+      <Route path={"/blog"} component={Blog} />
+      <Route path={"/blog/:slug"} component={BlogPost} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
