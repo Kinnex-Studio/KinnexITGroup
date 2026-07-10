@@ -296,6 +296,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Partners & Technology */}
+      <section className="py-16 border-t border-teal/10">
+        <div className="container">
+          <AnimatedSection>
+            <div className="text-center mb-12">
+              <h2 className="font-display font-semibold text-sm uppercase tracking-wider text-teal mb-3">
+                Technology Partners
+              </h2>
+              <p className="text-muted-foreground text-base max-w-xl mx-auto">
+                We partner with industry leaders to deliver enterprise-grade solutions at SMB-friendly prices.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center">
+              {[
+                { name: "Veeam", role: "Backup & Recovery Partner" },
+                { name: "Synergy Wholesale", role: "Domain & Hosting" },
+                { name: "Microsoft", role: "365 & Azure" },
+                { name: "3CX", role: "Phone Systems" },
+                { name: "Ubiquiti", role: "Network Infrastructure" },
+                { name: "SentinelOne", role: "Endpoint Security" },
+              ].map((partner, i) => (
+                <div
+                  key={i}
+                  className="group flex flex-col items-center gap-2 p-4 rounded-lg hover:bg-navy-surface/50 transition-all duration-300"
+                >
+                  <div className="w-16 h-16 rounded-lg bg-navy-surface/80 border border-border group-hover:border-teal/30 flex items-center justify-center transition-all duration-300">
+                    <span className="font-display font-bold text-xs text-white/80 group-hover:text-teal transition-colors text-center leading-tight px-1">
+                      {partner.name}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground text-center">{partner.role}</span>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-24 bg-gradient-to-br from-navy-surface to-navy-deep border-t border-border">
         <div className="container text-center">
