@@ -53,7 +53,7 @@ export default function Home() {
         {/* Background */}
         <div className="absolute inset-0">
           <img
-            src="/images/hero-bg.png"
+            src="/manus-storage/hero-bg_09e9583e.png"
             alt=""
             className="w-full h-full object-cover opacity-40"
           />
