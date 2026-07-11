@@ -1,12 +1,21 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  phone?: string;
+  message?: string;
+}
+
+type FormStatus = "idle" | "submitting" | "success" | "error";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -16,11 +25,102 @@ export default function Contact() {
     company: "",
     message: "",
   });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [status, setStatus] = useState<FormStatus>("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validateField = useCallback((field: string, value: string): string | undefined => {
+    switch (field) {
+      case "name":
+        if (!value.trim()) return "Name is required";
+        if (value.trim().length < 2) return "Name must be at least 2 characters";
+        return undefined;
+      case "email":
+        if (!value.trim()) return "Email is required";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
+          return "Please enter a valid email address";
+        return undefined;
+      case "phone":
+        if (value.trim() && !/^[\d\s\+\-\(\)]{8,15}$/.test(value.trim()))
+          return "Please enter a valid phone number";
+        return undefined;
+      case "message":
+        if (!value.trim()) return "Message is required";
+        if (value.trim().length < 10) return "Please provide a bit more detail (at least 10 characters)";
+        return undefined;
+      default:
+        return undefined;
+    }
+  }, []);
+
+  const validateAll = useCallback((): boolean => {
+    const newErrors: FormErrors = {};
+    const fields = ["name", "email", "phone", "message"] as const;
+
+    fields.forEach((field) => {
+      const error = validateField(field, formData[field]);
+      if (error) newErrors[field] = error;
+    });
+
+    setErrors(newErrors);
+    setTouched({ name: true, email: true, phone: true, message: true });
+    return Object.keys(newErrors).length === 0;
+  }, [formData, validateField]);
+
+  const handleBlur = (field: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const error = validateField(field, formData[field as keyof typeof formData]);
+    setErrors((prev) => ({ ...prev, [field]: error }));
+  };
+
+  const handleChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    // Clear error on change if field was touched
+    if (touched[field]) {
+      const error = validateField(field, value);
+      setErrors((prev) => ({ ...prev, [field]: error }));
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent! We'll be in touch within 24 hours.");
-    setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+
+    if (!validateAll()) {
+      toast.error("Please fix the errors below before submitting.");
+      return;
+    }
+
+    setStatus("submitting");
+
+    // Simulate network request (replace with actual API call when backend is wired)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1800));
+
+      setStatus("success");
+      toast.success("Message sent! We'll be in touch within 24 hours.");
+      setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+      setTouched({});
+      setErrors({});
+
+      // Reset success state after a few seconds
+      setTimeout(() => setStatus("idle"), 4000);
+    } catch {
+      setStatus("error");
+      toast.error("Something went wrong. Please try again or call us directly.");
+      setTimeout(() => setStatus("idle"), 3000);
+    }
+  };
+
+  const getFieldClasses = (field: string) => {
+    const hasError = touched[field] && errors[field as keyof FormErrors];
+    const isValid = touched[field] && !errors[field as keyof FormErrors] && formData[field as keyof typeof formData];
+    return `bg-card transition-all duration-200 ${
+      hasError
+        ? "border-red-500/70 focus-visible:ring-red-500/30"
+        : isValid
+        ? "border-teal/40 focus-visible:ring-teal/30"
+        : "border-border"
+    }`;
   };
 
   return (
@@ -48,69 +148,170 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
             {/* Form */}
             <div className="lg:col-span-3">
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium text-foreground/80 mb-2 block">Name *</label>
+                    <label className="text-sm font-medium text-foreground/80 mb-2 block">
+                      Name <span className="text-red-400">*</span>
+                    </label>
                     <Input
-                      required
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => handleChange("name", e.target.value)}
+                      onBlur={() => handleBlur("name")}
                       placeholder="Your name"
-                      className="bg-card border-border"
+                      className={getFieldClasses("name")}
+                      disabled={status === "submitting"}
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? "name-error" : undefined}
                     />
+                    {touched.name && errors.name && (
+                      <p id="name-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                        <AlertCircle className="w-3 h-3" />
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="text-sm font-medium text-foreground/80 mb-2 block">Company</label>
                     <Input
                       value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      onChange={(e) => handleChange("company", e.target.value)}
                       placeholder="Company name"
                       className="bg-card border-border"
+                      disabled={status === "submitting"}
                     />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium text-foreground/80 mb-2 block">Email *</label>
+                    <label className="text-sm font-medium text-foreground/80 mb-2 block">
+                      Email <span className="text-red-400">*</span>
+                    </label>
                     <Input
-                      required
                       type="email"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      onBlur={() => handleBlur("email")}
                       placeholder="you@company.com.au"
-                      className="bg-card border-border"
+                      className={getFieldClasses("email")}
+                      disabled={status === "submitting"}
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? "email-error" : undefined}
                     />
+                    {touched.email && errors.email && (
+                      <p id="email-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                        <AlertCircle className="w-3 h-3" />
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="text-sm font-medium text-foreground/80 mb-2 block">Phone</label>
                     <Input
                       type="tel"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => handleChange("phone", e.target.value)}
+                      onBlur={() => handleBlur("phone")}
                       placeholder="04XX XXX XXX"
-                      className="bg-card border-border"
+                      className={getFieldClasses("phone")}
+                      disabled={status === "submitting"}
+                      aria-invalid={!!errors.phone}
+                      aria-describedby={errors.phone ? "phone-error" : undefined}
                     />
+                    {touched.phone && errors.phone && (
+                      <p id="phone-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                        <AlertCircle className="w-3 h-3" />
+                        {errors.phone}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-foreground/80 mb-2 block">How can we help? *</label>
+                  <label className="text-sm font-medium text-foreground/80 mb-2 block">
+                    How can we help? <span className="text-red-400">*</span>
+                  </label>
                   <Textarea
-                    required
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => handleChange("message", e.target.value)}
+                    onBlur={() => handleBlur("message")}
                     placeholder="Tell us about your current IT setup, what's working, what's not, and what you're looking for..."
-                    className="bg-card border-border min-h-[150px]"
+                    className={`${getFieldClasses("message")} min-h-[150px]`}
+                    disabled={status === "submitting"}
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? "message-error" : undefined}
                   />
+                  {touched.message && errors.message && (
+                    <p id="message-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" />
+                      {errors.message}
+                    </p>
+                  )}
+                  {formData.message.trim().length > 0 && formData.message.trim().length < 10 && !touched.message && (
+                    <p className="mt-1.5 text-xs text-muted-foreground">
+                      {10 - formData.message.trim().length} more characters needed
+                    </p>
+                  )}
                 </div>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="bg-teal text-navy-deep font-semibold hover:bg-teal/90 active:scale-[0.97] transition-all"
-                >
-                  <Send className="w-4 h-4 mr-2" />
-                  Send message
-                </Button>
+
+                {/* Submit Button with states */}
+                <div className="flex items-center gap-4">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={status === "submitting" || status === "success"}
+                    className={`font-semibold transition-all duration-300 active:scale-[0.97] ${
+                      status === "success"
+                        ? "bg-green-500 text-white hover:bg-green-500"
+                        : status === "error"
+                        ? "bg-red-500 text-white hover:bg-red-500"
+                        : "bg-teal text-navy-deep hover:bg-teal/90"
+                    }`}
+                  >
+                    {status === "submitting" && (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Sending...
+                      </>
+                    )}
+                    {status === "success" && (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 mr-2" />
+                        Sent!
+                      </>
+                    )}
+                    {status === "error" && (
+                      <>
+                        <AlertCircle className="w-4 h-4 mr-2" />
+                        Failed — try again
+                      </>
+                    )}
+                    {status === "idle" && (
+                      <>
+                        <Send className="w-4 h-4 mr-2" />
+                        Send message
+                      </>
+                    )}
+                  </Button>
+
+                  {status === "submitting" && (
+                    <span className="text-sm text-muted-foreground animate-pulse">
+                      Sending your message...
+                    </span>
+                  )}
+                </div>
+
+                {/* Success confirmation banner */}
+                {status === "success" && (
+                  <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-4 flex items-start gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5 shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-green-300">Message received</p>
+                      <p className="text-xs text-green-400/70 mt-0.5">
+                        We typically respond within 2–4 business hours during AWST office hours.
+                      </p>
+                    </div>
+                  </div>
+                )}
               </form>
             </div>
 
