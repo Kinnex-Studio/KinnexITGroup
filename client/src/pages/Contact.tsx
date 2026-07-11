@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
@@ -23,6 +24,7 @@ export default function Contact() {
     email: "",
     phone: "",
     company: "",
+    serviceType: "",
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -98,7 +100,7 @@ export default function Contact() {
 
       setStatus("success");
       toast.success("Message sent! We'll be in touch within 24 hours.");
-      setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", message: "" });
       setTouched({});
       setErrors({});
 
@@ -225,6 +227,31 @@ export default function Contact() {
                       </p>
                     )}
                   </div>
+               </div>
+                {/* Service Type Dropdown */}
+                <div>
+                  <label className="text-sm font-medium text-foreground/80 mb-2 block">
+                    What do you need help with?
+                  </label>
+                  <Select
+                    value={formData.serviceType}
+                    onValueChange={(value) => handleChange("serviceType", value)}
+                    disabled={status === "submitting"}
+                  >
+                    <SelectTrigger className="bg-card border-border w-full">
+                      <SelectValue placeholder="Select a service area" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="managed-it">Managed IT Support</SelectItem>
+                      <SelectItem value="phone-systems">3CX Phone Systems</SelectItem>
+                      <SelectItem value="network">Network & WiFi Installation</SelectItem>
+                      <SelectItem value="cybersecurity">Cybersecurity & Compliance</SelectItem>
+                      <SelectItem value="cloud">Cloud & Microsoft 365</SelectItem>
+                      <SelectItem value="backup">Backup & Disaster Recovery</SelectItem>
+                      <SelectItem value="new-business">New Business IT Setup</SelectItem>
+                      <SelectItem value="other">Something else</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground/80 mb-2 block">
