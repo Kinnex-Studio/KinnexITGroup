@@ -53,7 +53,7 @@ export default function Home() {
         {/* Background */}
         <div className="absolute inset-0">
           <img
-            src="/manus-storage/kinnex_hero_bg_9042f583.png"
+            src="/images/hero-bg.png"
             alt=""
             className="w-full h-full object-cover opacity-40"
           />
@@ -143,7 +143,7 @@ export default function Home() {
                 icon: Monitor,
                 title: "Managed IT Support",
                 desc: "Proactive monitoring, helpdesk, and onsite support. We become your IT department.",
-                image: "/manus-storage/kinnex_services_cybersecurity_2c2f45ad.png",
+                image: "/images/services-cybersecurity.png",
               },
               {
                 icon: Shield,
@@ -155,13 +155,13 @@ export default function Home() {
                 icon: Phone,
                 title: "3CX Phone Systems",
                 desc: "Enterprise VoIP without the enterprise price. Setup, hosting, and ongoing management.",
-                image: "/manus-storage/kinnex_services_voip_e9bdfb32.png",
+                image: "/images/services-voip.png",
               },
               {
                 icon: Wifi,
                 title: "Network & WiFi",
                 desc: "Site surveys, structured cabling, Ubiquiti/Meraki deployments, and ongoing management.",
-                image: "/manus-storage/kinnex_services_network_69c280a3.png",
+                image: "/images/services-network.png",
               },
               {
                 icon: Globe,
@@ -310,13 +310,13 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center justify-items-center">
               {[
-                { name: "Veeam", role: "Backup & Recovery Partner", logo: "/manus-storage/veeam_logo_5fbba846.png", url: "https://www.veeam.com" },
-                { name: "Synergy Wholesale", role: "Domain & Hosting", logo: "/manus-storage/synergy_wholesale_logo_42de5805.png", url: "https://synergywholesale.com" },
+                { name: "Veeam", role: "Backup & Recovery Partner", logo: "/images/partner-veeam.png", url: "https://www.veeam.com" },
+                { name: "Synergy Wholesale", role: "Domain & Hosting", logo: "/images/partner-synergy.png", url: "https://synergywholesale.com" },
                 { name: "Microsoft", role: "365 & Azure", logo: null, url: "https://www.microsoft.com" },
-                { name: "3CX", role: "Phone Systems", logo: "/manus-storage/3cx_logo_232f66da.png", url: "https://www.3cx.com" },
-                { name: "Ubiquiti", role: "Network Infrastructure", logo: "/manus-storage/ubiquiti_logo_5ab853de.png", url: "https://www.ui.com" },
-                { name: "SentinelOne", role: "Endpoint Security", logo: "/manus-storage/sentinelone_logo_f8c22ffe.png", url: "https://www.sentinelone.com" },
-                { name: "Splashtop", role: "Remote Support", logo: "/manus-storage/splashtop_logo_19692e9c.png", url: "https://www.splashtop.com" },
+                { name: "3CX", role: "Phone Systems", logo: "/images/partner-3cx.png", url: "https://www.3cx.com" },
+                { name: "Ubiquiti", role: "Network Infrastructure", logo: "/images/partner-ubiquiti.png", url: "https://www.ui.com" },
+                { name: "SentinelOne", role: "Endpoint Security", logo: "/images/partner-sentinelone.png", url: "https://www.sentinelone.com" },
+                { name: "Splashtop", role: "Remote Support", logo: "/images/partner-splashtop.png", url: "https://www.splashtop.com" },
               ].map((partner, i) => (
                 <a
                   key={i}
