@@ -18,6 +18,18 @@ interface FormErrors {
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
+const messagePlaceholders: Record<string, string> = {
+  "": "Tell us about your current IT setup, what's working, what's not, and what you're looking for...",
+  "managed-it": "How many staff do you have? What systems are you currently using? Are you looking for full outsourced IT or co-managed support alongside an internal team?",
+  "phone-systems": "How many handsets or extensions do you need? Are you migrating from an existing phone system? Do you need remote/mobile workers connected?",
+  "network": "What's the size of your premises? How many devices need connectivity? Are you experiencing current WiFi dead spots or speed issues?",
+  "cybersecurity": "Have you experienced any security incidents? Do you have compliance requirements (e.g. Essential Eight, ISO 27001)? What's your current security setup?",
+  "cloud": "Are you already using Microsoft 365 or considering a migration? How many users? Do you need email, SharePoint, Teams, or the full suite?",
+  "backup": "What data and systems need protecting? How much data are we talking about? Do you have a current backup solution or disaster recovery plan?",
+  "new-business": "When are you launching? How many staff will you start with? Do you need everything from scratch — laptops, email, phones, internet?",
+  "other": "Tell us what you need — no matter how big or small, we're happy to help or point you in the right direction.",
+};
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -261,7 +273,7 @@ export default function Contact() {
                     value={formData.message}
                     onChange={(e) => handleChange("message", e.target.value)}
                     onBlur={() => handleBlur("message")}
-                    placeholder="Tell us about your current IT setup, what's working, what's not, and what you're looking for..."
+                    placeholder={messagePlaceholders[formData.serviceType] || messagePlaceholders[""]}
                     className={`${getFieldClasses("message")} min-h-[150px]`}
                     disabled={status === "submitting"}
                     aria-invalid={!!errors.message}
