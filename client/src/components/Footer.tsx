@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <img
-              src="/images/kinnex-icon.png"
+              src="/images/kinnex-icon-white.png"
               alt="Kinnex IT Group"
               className="h-10 w-auto mb-4"
             />
