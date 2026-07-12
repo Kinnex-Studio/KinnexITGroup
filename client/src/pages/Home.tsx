@@ -143,7 +143,7 @@ export default function Home() {
                 icon: Monitor,
                 title: "Managed IT Support",
                 desc: "Proactive monitoring, helpdesk, and onsite support. We become your IT department.",
-                image: "/images/services-cybersecurity.png",
+                image: "/manus-storage/services-cybersecurity_7776ff70.png",
               },
               {
                 icon: Shield,
@@ -155,13 +155,13 @@ export default function Home() {
                 icon: Phone,
                 title: "3CX Phone Systems",
                 desc: "Enterprise VoIP without the enterprise price. Setup, hosting, and ongoing management.",
-                image: "/images/services-voip.png",
+                image: "/manus-storage/services-voip_81658111.png",
               },
               {
                 icon: Wifi,
                 title: "Network & WiFi",
                 desc: "Site surveys, structured cabling, Ubiquiti/Meraki deployments, and ongoing management.",
-                image: "/images/services-network.png",
+                image: "/manus-storage/services-network_8fe1e218.png",
               },
               {
                 icon: Globe,
