@@ -113,13 +113,12 @@ export default function Contact() {
       await new Promise((resolve) => setTimeout(resolve, 1800));
 
       setStatus("success");
-      toast.success("Message sent! We'll be in touch within 24 hours.");
       setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
       setTouched({});
       setErrors({});
 
       // Reset success state after a few seconds
-      setTimeout(() => setStatus("idle"), 4000);
+      setTimeout(() => setStatus("idle"), 6000);
     } catch {
       setStatus("error");
       toast.error("Something went wrong. Please try again or call us directly.");
@@ -368,14 +367,50 @@ export default function Contact() {
                   )}
                 </div>
 
-                {/* Success confirmation banner */}
+                {/* Animated Success Confirmation */}
                 {status === "success" && (
-                  <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-4 flex items-start gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium text-green-300">Message received</p>
-                      <p className="text-xs text-green-400/70 mt-0.5">
-                        We typically respond within 2–4 business hours during AWST office hours.
+                  <div className="relative rounded-xl border border-teal/30 bg-gradient-to-br from-teal/10 via-card to-card p-8 overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+                    {/* Animated particles */}
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                      <div className="absolute top-2 left-[10%] w-2 h-2 rounded-full bg-teal/60 animate-bounce" style={{ animationDelay: "0ms", animationDuration: "1.5s" }} />
+                      <div className="absolute top-4 left-[30%] w-1.5 h-1.5 rounded-full bg-green-400/50 animate-bounce" style={{ animationDelay: "200ms", animationDuration: "1.8s" }} />
+                      <div className="absolute top-1 right-[20%] w-2.5 h-2.5 rounded-full bg-teal/40 animate-bounce" style={{ animationDelay: "400ms", animationDuration: "1.6s" }} />
+                      <div className="absolute top-6 right-[35%] w-1.5 h-1.5 rounded-full bg-green-300/40 animate-bounce" style={{ animationDelay: "600ms", animationDuration: "2s" }} />
+                      <div className="absolute top-3 left-[60%] w-2 h-2 rounded-full bg-teal/50 animate-bounce" style={{ animationDelay: "100ms", animationDuration: "1.7s" }} />
+                    </div>
+
+                    <div className="flex flex-col items-center text-center relative z-10">
+                      {/* Animated checkmark circle */}
+                      <div className="relative mb-4">
+                        <div className="w-16 h-16 rounded-full bg-teal/20 flex items-center justify-center animate-in zoom-in-0 duration-500">
+                          <svg
+                            className="w-10 h-10 text-teal"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path
+                              d="M5 13l4 4L19 7"
+                              className="animate-[draw_0.6s_ease-out_0.3s_forwards]"
+                              style={{
+                                strokeDasharray: 24,
+                                strokeDashoffset: 24,
+                              }}
+                            />
+                          </svg>
+                        </div>
+                        {/* Pulse ring */}
+                        <div className="absolute inset-0 rounded-full border-2 border-teal/40 animate-ping" style={{ animationDuration: "1.5s" }} />
+                      </div>
+
+                      <h3 className="text-lg font-display font-semibold text-white mb-1 animate-in fade-in slide-in-from-bottom-2 duration-500" style={{ animationDelay: "300ms", animationFillMode: "backwards" }}>
+                        Message sent successfully
+                      </h3>
+                      <p className="text-sm text-muted-foreground max-w-sm animate-in fade-in slide-in-from-bottom-2 duration-500" style={{ animationDelay: "500ms", animationFillMode: "backwards" }}>
+                        Thanks for reaching out. We typically respond within 2–4 business hours during AWST office hours (Mon–Fri 8am–5:30pm).
                       </p>
                     </div>
                   </div>
