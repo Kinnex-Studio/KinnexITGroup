@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
@@ -15,6 +16,37 @@ interface FormErrors {
   email?: string;
   phone?: string;
   message?: string;
+  privacy?: string;
+}
+
+const MESSAGE_MAX_LENGTH = 500;
+
+/** Format Australian phone number as user types: 04XX XXX XXX or (0X) XXXX XXXX */
+function formatPhoneNumber(value: string): string {
+  // Strip everything except digits
+  const digits = value.replace(/\D/g, "");
+
+  // Mobile: 04XX XXX XXX
+  if (digits.startsWith("04")) {
+    if (digits.length <= 4) return digits;
+    if (digits.length <= 7) return `${digits.slice(0, 4)} ${digits.slice(4)}`;
+    return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7, 10)}`;
+  }
+
+  // Landline: (0X) XXXX XXXX
+  if (digits.startsWith("0") && digits.length > 1) {
+    const areaCode = digits.slice(0, 2);
+    const rest = digits.slice(2);
+    if (rest.length <= 4) return `(${areaCode}) ${rest}`;
+    return `(${areaCode}) ${rest.slice(0, 4)} ${rest.slice(4, 8)}`;
+  }
+
+  // International or other: just return digits with spaces every 3-4
+  if (digits.startsWith("+") || value.startsWith("+")) {
+    return value; // Let them type freely for international
+  }
+
+  return digits;
 }
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -45,6 +77,7 @@ export default function Contact() {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const validateField = useCallback((field: string, value: string, contactMethodOverride?: string): string | undefined => {
     const currentContactMethod = contactMethodOverride ?? formData.contactMethod;
@@ -82,10 +115,14 @@ export default function Contact() {
       if (error) newErrors[field] = error;
     });
 
+    if (!privacyConsent) {
+      newErrors.privacy = "You must agree to the Privacy Policy to submit";
+    }
+
     setErrors(newErrors);
     setTouched({ name: true, email: true, phone: true, message: true });
     return Object.keys(newErrors).length === 0;
-  }, [formData, validateField]);
+  }, [formData, validateField, privacyConsent]);
 
   const handleBlur = (field: string) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
@@ -118,6 +155,7 @@ export default function Contact() {
         const error = validateField(field, formData[field]);
         if (error) invalidFields[field] = true;
       });
+      if (!privacyConsent) invalidFields["privacy"] = true;
       setShakeFields(invalidFields);
       toast.error("Please fill in the required fields.");
 
@@ -141,6 +179,7 @@ export default function Contact() {
 
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
+      setPrivacyConsent(false);
       setTouched({});
       setErrors({});
 
@@ -255,13 +294,22 @@ export default function Contact() {
                     <Input
                       type="tel"
                       value={formData.phone}
-                      onChange={(e) => handleChange("phone", e.target.value)}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        // Allow backspace/deletion to work naturally
+                        if (raw.length < formData.phone.length) {
+                          handleChange("phone", raw);
+                        } else {
+                          handleChange("phone", formatPhoneNumber(raw));
+                        }
+                      }}
                       onBlur={() => handleBlur("phone")}
-                      placeholder="04XX XXX XXX"
+                      placeholder="0412 345 678"
                       className={getFieldClasses("phone")}
                       disabled={status === "submitting"}
                       aria-invalid={!!errors.phone}
                       aria-describedby={errors.phone ? "phone-error" : undefined}
+                      maxLength={14}
                     />
                     {touched.phone && errors.phone && (
                       <p id="phone-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
@@ -329,13 +377,18 @@ export default function Contact() {
                   </label>
                   <Textarea
                     value={formData.message}
-                    onChange={(e) => handleChange("message", e.target.value)}
+                    onChange={(e) => {
+                      if (e.target.value.length <= MESSAGE_MAX_LENGTH) {
+                        handleChange("message", e.target.value);
+                      }
+                    }}
                     onBlur={() => handleBlur("message")}
                     placeholder={messagePlaceholders[formData.serviceType] || messagePlaceholders[""]}
                     className={`${getFieldClasses("message")} min-h-[150px]`}
                     disabled={status === "submitting"}
                     aria-invalid={!!errors.message}
                     aria-describedby={errors.message ? "message-error" : undefined}
+                    maxLength={MESSAGE_MAX_LENGTH}
                   />
                   {touched.message && errors.message && (
                     <p id="message-error" className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
@@ -343,12 +396,64 @@ export default function Contact() {
                       {errors.message}
                     </p>
                   )}
-                  {formData.message.trim().length > 0 && formData.message.trim().length < 10 && !touched.message && (
-                    <p className="mt-1.5 text-xs text-muted-foreground">
-                      {10 - formData.message.trim().length} more characters needed
+                  <div className="mt-1.5 flex justify-between items-center">
+                    {formData.message.trim().length > 0 && formData.message.trim().length < 10 && !touched.message ? (
+                      <p className="text-xs text-muted-foreground">
+                        {10 - formData.message.trim().length} more characters needed
+                      </p>
+                    ) : (
+                      <span />
+                    )}
+                    <p className={`text-xs transition-colors ${
+                      formData.message.length >= MESSAGE_MAX_LENGTH
+                        ? "text-red-400 font-medium"
+                        : formData.message.length >= MESSAGE_MAX_LENGTH * 0.9
+                        ? "text-yellow-400"
+                        : "text-muted-foreground"
+                    }`}>
+                      {formData.message.length} / {MESSAGE_MAX_LENGTH}
                     </p>
-                  )}
+                  </div>
                 </div>
+
+                {/* Privacy Consent Checkbox */}
+                <div
+                  id="field-privacy"
+                  className={`flex items-start gap-3 ${shakeFields.privacy ? "animate-[shake_0.5s_ease-in-out]" : ""}`}
+                >
+                  <Checkbox
+                    id="privacy-consent"
+                    checked={privacyConsent}
+                    onCheckedChange={(checked) => {
+                      setPrivacyConsent(checked === true);
+                      if (checked && errors.privacy) {
+                        setErrors((prev) => ({ ...prev, privacy: undefined }));
+                      }
+                    }}
+                    disabled={status === "submitting"}
+                    className={`mt-0.5 ${errors.privacy && !privacyConsent ? "border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.15)]" : ""}`}
+                    aria-invalid={!!errors.privacy}
+                  />
+                  <label
+                    htmlFor="privacy-consent"
+                    className={`text-sm leading-relaxed cursor-pointer ${
+                      errors.privacy && !privacyConsent ? "text-red-400" : "text-muted-foreground"
+                    }`}
+                  >
+                    I agree to the{" "}
+                    <a href="/privacy" className="text-teal hover:underline">
+                      Privacy Policy
+                    </a>{" "}
+                    and consent to Kinnex IT Group collecting and processing my information to respond to this enquiry.
+                    <span className="text-red-400 ml-0.5">*</span>
+                  </label>
+                </div>
+                {errors.privacy && !privacyConsent && (
+                  <p className="text-xs text-red-400 flex items-center gap-1 -mt-4">
+                    <AlertCircle className="w-3 h-3" />
+                    {errors.privacy}
+                  </p>
+                )}
 
                 {/* Submit Button with states */}
                 <div className="flex items-center gap-4">
