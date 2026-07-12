@@ -8,8 +8,16 @@ import { Checkbox } from "@/components/ui/checkbox";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
-import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle, Paperclip, X, FileText } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle, Paperclip, X, FileText, Upload } from "lucide-react";
 import { toast } from "sonner";
+import emailjs from "@emailjs/browser";
+
+// EmailJS Configuration
+// To set up: 1. Create account at emailjs.com  2. Create an email service  3. Create a template
+// 4. Replace these placeholder IDs with your actual IDs
+const EMAILJS_SERVICE_ID = "service_kinnex"; // Replace with your EmailJS service ID
+const EMAILJS_TEMPLATE_ID = "template_contact"; // Replace with your EmailJS template ID
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY"; // Replace with your EmailJS public key
 
 // Extend window for reCAPTCHA
 declare global {
@@ -98,27 +106,65 @@ export default function Contact() {
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | undefined>();
+  const [filePreview, setFilePreview] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const processFile = (file: File) => {
     if (file.size > MAX_FILE_SIZE) {
       setFileError(`File is too large (${(file.size / 1024 / 1024).toFixed(1)}MB). Maximum size is 5MB.`);
       setAttachedFile(null);
+      setFilePreview(null);
       return;
     }
     if (!ALLOWED_FILE_TYPES.includes(file.type)) {
       setFileError(`File type not supported. Allowed: ${ALLOWED_EXTENSIONS}`);
       setAttachedFile(null);
+      setFilePreview(null);
       return;
     }
     setFileError(undefined);
     setAttachedFile(file);
+
+    // Generate thumbnail preview for images
+    if (file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (ev) => setFilePreview(ev.target?.result as string);
+      reader.readAsDataURL(file);
+    } else {
+      setFilePreview(null);
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    processFile(file);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) processFile(file);
   };
 
   const removeFile = () => {
     setAttachedFile(null);
     setFileError(undefined);
+    setFilePreview(null);
   };
 
   const validateField = useCallback((field: string, value: string, contactMethodOverride?: string): string | undefined => {
@@ -228,17 +274,33 @@ export default function Contact() {
       console.warn("reCAPTCHA token generation failed:", err);
     }
 
-    // Simulate network request (replace with actual API call when backend is wired)
-    // When wired, include recaptchaToken and attachedFile in the FormData payload
+    // Send via EmailJS
     try {
-      console.log("reCAPTCHA token acquired:", recaptchaToken ? "yes" : "no");
-      await new Promise((resolve) => setTimeout(resolve, 1800));
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        phone: formData.phone || "Not provided",
+        company: formData.company || "Not provided",
+        service_type: formData.serviceType || "Not specified",
+        contact_method: formData.contactMethod,
+        message: formData.message,
+        recaptcha_token: recaptchaToken,
+        has_attachment: attachedFile ? `Yes - ${attachedFile.name} (${(attachedFile.size / 1024).toFixed(0)} KB)` : "No",
+      };
+
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams,
+        EMAILJS_PUBLIC_KEY
+      );
 
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
       setPrivacyConsent(false);
       setAttachedFile(null);
       setFileError(undefined);
+      setFilePreview(null);
       setTouched({});
       setErrors({});
 
@@ -480,16 +542,25 @@ export default function Contact() {
                   <label className="text-sm font-medium text-foreground/80 mb-2 block">
                     Attach a file <span className="text-muted-foreground font-normal">(optional, max 5MB)</span>
                   </label>
-                  <div className="relative">
+                  <div
+                    className="relative"
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                  >
                     {!attachedFile ? (
                       <label
-                        className={`flex items-center gap-3 px-4 py-3 border border-dashed rounded-lg cursor-pointer transition-all duration-200 hover:border-teal/50 hover:bg-teal/5 ${
+                        className={`flex flex-col items-center justify-center gap-2 px-4 py-6 border-2 border-dashed rounded-lg cursor-pointer transition-all duration-200 ${
+                          isDragging
+                            ? "border-teal bg-teal/10 scale-[1.01]"
+                            : "hover:border-teal/50 hover:bg-teal/5"
+                        } ${
                           fileError ? "border-red-500/70 bg-red-500/5" : "border-border"
                         } ${status === "submitting" ? "opacity-50 pointer-events-none" : ""}`}
                       >
-                        <Paperclip className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">
-                          Click to attach a screenshot or document
+                        <Upload className={`w-6 h-6 transition-colors ${isDragging ? "text-teal" : "text-muted-foreground"}`} />
+                        <span className="text-sm text-muted-foreground text-center">
+                          {isDragging ? "Drop your file here" : "Drag & drop or click to attach a screenshot or document"}
                         </span>
                         <input
                           type="file"
@@ -500,18 +571,30 @@ export default function Contact() {
                         />
                       </label>
                     ) : (
-                      <div className="flex items-center gap-3 px-4 py-3 border border-teal/40 rounded-lg bg-teal/5">
-                        <FileText className="w-4 h-4 text-teal flex-shrink-0" />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm text-foreground truncate">{attachedFile.name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {(attachedFile.size / 1024).toFixed(0)} KB
+                      <div className="flex items-start gap-3 px-4 py-3 border border-teal/40 rounded-lg bg-teal/5">
+                        {filePreview ? (
+                          <img
+                            src={filePreview}
+                            alt="Preview"
+                            className="w-14 h-14 object-cover rounded border border-border flex-shrink-0"
+                          />
+                        ) : (
+                          <FileText className="w-10 h-10 text-teal flex-shrink-0 mt-0.5" />
+                        )}
+                        <div className="flex-1 min-w-0 py-0.5">
+                          <p className="text-sm text-foreground truncate font-medium">{attachedFile.name}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            {attachedFile.size < 1024
+                              ? `${attachedFile.size} B`
+                              : attachedFile.size < 1024 * 1024
+                              ? `${(attachedFile.size / 1024).toFixed(0)} KB`
+                              : `${(attachedFile.size / 1024 / 1024).toFixed(1)} MB`}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={removeFile}
-                          className="p-1 rounded hover:bg-red-500/10 transition-colors"
+                          className="p-1.5 rounded-md hover:bg-red-500/10 transition-colors mt-0.5"
                           aria-label="Remove file"
                           disabled={status === "submitting"}
                         >

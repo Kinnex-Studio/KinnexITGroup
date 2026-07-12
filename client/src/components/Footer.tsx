@@ -72,13 +72,17 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Kinnex IT Group. ABN 69 695 934 742. All rights reserved.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Part of the Kinnex Group of Companies
-          </p>
-        </div>
+        <p className="text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Kinnex IT Group. ABN 69 695 934 742. All rights reserved.
+        </p>
+         <div className="flex items-center gap-4 text-xs text-muted-foreground">
+           <Link href="/privacy" className="hover:text-teal transition-colors">Privacy Policy</Link>
+           <span className="text-border">|</span>
+           <Link href="/terms" className="hover:text-teal transition-colors">Terms of Service</Link>
+           <span className="text-border">|</span>
+           <span>Part of the Kinnex Group of Companies</span>
+         </div>
+      </div>
       </div>
     </footer>
   );
