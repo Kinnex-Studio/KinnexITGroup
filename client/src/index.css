@@ -96,6 +96,21 @@
   }
 }
 
+@keyframes progress {
+  0% {
+    width: 0%;
+    opacity: 1;
+  }
+  50% {
+    width: 80%;
+    opacity: 0.8;
+  }
+  100% {
+    width: 100%;
+    opacity: 0.4;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

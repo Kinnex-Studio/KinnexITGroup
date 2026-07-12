@@ -11,13 +11,7 @@ import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle, Paperclip, X, FileText, Upload } from "lucide-react";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
-
-// EmailJS Configuration
-// To set up: 1. Create account at emailjs.com  2. Create an email service  3. Create a template
-// 4. Replace these placeholder IDs with your actual IDs
-const EMAILJS_SERVICE_ID = "service_kinnex"; // Replace with your EmailJS service ID
-const EMAILJS_TEMPLATE_ID = "template_contact"; // Replace with your EmailJS template ID
-const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY"; // Replace with your EmailJS public key
+import { config } from "@/config";
 
 // Extend window for reCAPTCHA
 declare global {
@@ -266,7 +260,7 @@ export default function Contact() {
     try {
       if (window.grecaptcha) {
         recaptchaToken = await window.grecaptcha.execute(
-          "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+          config.recaptcha.siteKey,
           { action: "contact_submit" }
         );
       }
@@ -289,10 +283,10 @@ export default function Contact() {
       };
 
       await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
+        config.emailjs.serviceId,
+        config.emailjs.templateId,
         templateParams,
-        EMAILJS_PUBLIC_KEY
+        config.emailjs.publicKey
       );
 
       setStatus("success");
@@ -654,24 +648,30 @@ export default function Contact() {
                 )}
 
                 {/* Submit Button with states */}
+                <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-4">
                   <Button
                     type="submit"
                     size="lg"
                     disabled={status === "submitting" || status === "success"}
-                    className={`font-semibold transition-all duration-300 active:scale-[0.97] ${
+                    className={`relative font-semibold transition-all duration-300 active:scale-[0.97] min-w-[180px] ${
                       status === "success"
                         ? "bg-green-500 text-white hover:bg-green-500"
                         : status === "error"
                         ? "bg-red-500 text-white hover:bg-red-500"
+                        : status === "submitting"
+                        ? "bg-teal/80 text-navy-deep cursor-wait"
                         : "bg-teal text-navy-deep hover:bg-teal/90"
                     }`}
                   >
                     {status === "submitting" && (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <span className="flex items-center">
+                        <span className="relative mr-2">
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <span className="absolute inset-0 w-5 h-5 rounded-full border-2 border-navy-deep/20 animate-ping" />
+                        </span>
                         Sending...
-                      </>
+                      </span>
                     )}
                     {status === "success" && (
                       <>
@@ -694,9 +694,22 @@ export default function Contact() {
                   </Button>
 
                   {status === "submitting" && (
-                    <span className="text-sm text-muted-foreground animate-pulse">
-                      Sending your message...
+                    <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <span className="flex gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-teal animate-bounce" style={{ animationDelay: "0ms" }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-teal animate-bounce" style={{ animationDelay: "150ms" }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-teal animate-bounce" style={{ animationDelay: "300ms" }} />
+                      </span>
+                      Securely sending your message
                     </span>
+                  )}
+                </div>
+
+                  {/* Progress bar during submission */}
+                  {status === "submitting" && (
+                    <div className="w-full h-1.5 bg-border/50 rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-teal via-teal/70 to-teal rounded-full animate-[progress_2s_ease-in-out_infinite]" />
+                    </div>
                   )}
                 </div>
 
