@@ -46,7 +46,8 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
 
-  const validateField = useCallback((field: string, value: string): string | undefined => {
+  const validateField = useCallback((field: string, value: string, contactMethodOverride?: string): string | undefined => {
+    const currentContactMethod = contactMethodOverride ?? formData.contactMethod;
     switch (field) {
       case "name":
         if (!value.trim()) return "Name is required";
@@ -58,6 +59,8 @@ export default function Contact() {
           return "Please enter a valid email address";
         return undefined;
       case "phone":
+        if (currentContactMethod === "phone" && !value.trim())
+          return "Phone number is required when phone is your preferred contact method";
         if (value.trim() && !/^[\d\s\+\-\(\)]{8,15}$/.test(value.trim()))
           return "Please enter a valid phone number";
         return undefined;
@@ -68,7 +71,7 @@ export default function Contact() {
       default:
         return undefined;
     }
-  }, []);
+  }, [formData.contactMethod]);
 
   const validateAll = useCallback((): boolean => {
     const newErrors: FormErrors = {};
@@ -96,6 +99,11 @@ export default function Contact() {
     if (touched[field]) {
       const error = validateField(field, value);
       setErrors((prev) => ({ ...prev, [field]: error }));
+    }
+    // Re-validate phone when contact method changes
+    if (field === "contactMethod" && touched.phone) {
+      const phoneError = validateField("phone", formData.phone, value);
+      setErrors((prev) => ({ ...prev, phone: phoneError }));
     }
   };
 
@@ -241,7 +249,9 @@ export default function Contact() {
                     )}
                   </div>
                   <div id="field-phone">
-                    <label className="text-sm font-medium text-foreground/80 mb-2 block">Phone</label>
+                    <label className="text-sm font-medium text-foreground/80 mb-2 block">
+                      Phone {formData.contactMethod === "phone" && <span className="text-red-400">*</span>}
+                    </label>
                     <Input
                       type="tel"
                       value={formData.phone}
