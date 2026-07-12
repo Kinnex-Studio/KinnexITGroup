@@ -44,6 +44,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
 
   const validateField = useCallback((field: string, value: string): string | undefined => {
     switch (field) {
@@ -102,7 +103,25 @@ export default function Contact() {
     e.preventDefault();
 
     if (!validateAll()) {
-      toast.error("Please fix the errors below before submitting.");
+      // Trigger shake animation on invalid required fields
+      const invalidFields: Record<string, boolean> = {};
+      const fields = ["name", "email", "phone", "message"] as const;
+      fields.forEach((field) => {
+        const error = validateField(field, formData[field]);
+        if (error) invalidFields[field] = true;
+      });
+      setShakeFields(invalidFields);
+      toast.error("Please fill in the required fields.");
+
+      // Scroll to first error
+      const firstErrorField = fields.find((f) => invalidFields[f]);
+      if (firstErrorField) {
+        const el = document.getElementById(`field-${firstErrorField}`);
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      // Remove shake after animation completes
+      setTimeout(() => setShakeFields({}), 600);
       return;
     }
 
@@ -129,9 +148,10 @@ export default function Contact() {
   const getFieldClasses = (field: string) => {
     const hasError = touched[field] && errors[field as keyof FormErrors];
     const isValid = touched[field] && !errors[field as keyof FormErrors] && formData[field as keyof typeof formData];
-    return `bg-card transition-all duration-200 ${
+    const isShaking = shakeFields[field];
+    return `bg-card transition-all duration-200 ${isShaking ? "animate-[shake_0.5s_ease-in-out]" : ""} ${
       hasError
-        ? "border-red-500/70 focus-visible:ring-red-500/30"
+        ? "border-red-500/70 focus-visible:ring-red-500/30 shadow-[0_0_0_2px_rgba(239,68,68,0.15)]"
         : isValid
         ? "border-teal/40 focus-visible:ring-teal/30"
         : "border-border"
@@ -165,7 +185,7 @@ export default function Contact() {
             <div className="lg:col-span-3">
               <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                  <div id="field-name">
                     <label className="text-sm font-medium text-foreground/80 mb-2 block">
                       Name <span className="text-red-400">*</span>
                     </label>
@@ -198,7 +218,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                  <div id="field-email">
                     <label className="text-sm font-medium text-foreground/80 mb-2 block">
                       Email <span className="text-red-400">*</span>
                     </label>
@@ -220,7 +240,7 @@ export default function Contact() {
                       </p>
                     )}
                   </div>
-                  <div>
+                  <div id="field-phone">
                     <label className="text-sm font-medium text-foreground/80 mb-2 block">Phone</label>
                     <Input
                       type="tel"
@@ -293,7 +313,7 @@ export default function Contact() {
                     </label>
                   </RadioGroup>
                 </div>
-                <div>
+                <div id="field-message">
                   <label className="text-sm font-medium text-foreground/80 mb-2 block">
                     How can we help? <span className="text-red-400">*</span>
                   </label>
