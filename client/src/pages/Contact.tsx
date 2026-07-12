@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
@@ -37,6 +38,7 @@ export default function Contact() {
     phone: "",
     company: "",
     serviceType: "",
+    contactMethod: "email",
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -112,7 +114,7 @@ export default function Contact() {
 
       setStatus("success");
       toast.success("Message sent! We'll be in touch within 24 hours.");
-      setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
       setTouched({});
       setErrors({});
 
@@ -264,6 +266,33 @@ export default function Contact() {
                       <SelectItem value="other">Something else</SelectItem>
                     </SelectContent>
                   </Select>
+                </div>
+                {/* Preferred Contact Method */}
+                <div>
+                  <label className="text-sm font-medium text-foreground/80 mb-3 block">
+                    Preferred contact method
+                  </label>
+                  <RadioGroup
+                    value={formData.contactMethod}
+                    onValueChange={(value) => handleChange("contactMethod", value)}
+                    disabled={status === "submitting"}
+                    className="flex gap-6"
+                  >
+                    <label className="flex items-center gap-2 cursor-pointer group">
+                      <RadioGroupItem value="email" id="contact-email" />
+                      <span className="text-sm text-foreground/80 group-hover:text-foreground transition-colors flex items-center gap-1.5">
+                        <Mail className="w-3.5 h-3.5 text-teal" />
+                        Email
+                      </span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer group">
+                      <RadioGroupItem value="phone" id="contact-phone" />
+                      <span className="text-sm text-foreground/80 group-hover:text-foreground transition-colors flex items-center gap-1.5">
+                        <Phone className="w-3.5 h-3.5 text-teal" />
+                        Phone
+                      </span>
+                    </label>
+                  </RadioGroup>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground/80 mb-2 block">
