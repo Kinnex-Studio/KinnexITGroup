@@ -33,4 +33,10 @@ export const config = {
     username: import.meta.env.VITE_CALENDLY_USERNAME || "kinnex-it-group",
     eventSlug: import.meta.env.VITE_CALENDLY_EVENT || "30min-discovery",
   },
+  tawkto: {
+    // Get these from your Tawk.to dashboard → Administration → Chat Widget
+    // The embed URL format is: https://embed.tawk.to/{propertyId}/{widgetId}
+    propertyId: import.meta.env.VITE_TAWKTO_PROPERTY_ID || "YOUR_PROPERTY_ID",
+    widgetId: import.meta.env.VITE_TAWKTO_WIDGET_ID || "YOUR_WIDGET_ID",
+  },
 } as const;

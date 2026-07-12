@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -19,8 +19,6 @@ import {
   CheckCircle,
   ChevronDown,
 } from "lucide-react";
-import { useState } from "react";
-
 const faqs = [
   {
     question: "How quickly can you respond to IT issues?",
@@ -88,21 +86,42 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      setHeight(contentRef.current.scrollHeight);
+    }
+  }, [answer]);
+
   return (
-    <div className="border border-border/50 rounded-lg overflow-hidden bg-navy-surface/30 hover:border-teal/20 transition-colors">
+    <div
+      className={`border rounded-lg overflow-hidden transition-all duration-300 ${
+        open
+          ? "border-teal/30 bg-navy-surface/50 shadow-lg shadow-teal/5"
+          : "border-border/50 bg-navy-surface/30 hover:border-teal/20"
+      }`}
+    >
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 text-left"
+        className="w-full flex items-center justify-between px-6 py-5 text-left group"
+        aria-expanded={open}
       >
-        <span className="font-medium text-white pr-4">{question}</span>
-        <ChevronDown
-          className={`w-5 h-5 text-teal shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
+        <span className={`font-medium pr-4 transition-colors duration-200 ${open ? "text-teal" : "text-white group-hover:text-teal/80"}`}>
+          {question}
+        </span>
+        <span className={`flex items-center justify-center w-7 h-7 rounded-full transition-all duration-300 ${open ? "bg-teal/20 rotate-180" : "bg-white/5 group-hover:bg-teal/10"}`}>
+          <ChevronDown className="w-4 h-4 text-teal" />
+        </span>
       </button>
       <div
-        className={`overflow-hidden transition-all duration-300 ease-out ${open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
+        style={{ height: open ? `${height}px` : "0px" }}
+        className="overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
       >
-        <p className="px-6 pb-4 text-muted-foreground leading-relaxed">{answer}</p>
+        <div ref={contentRef}>
+          <p className="px-6 pb-5 text-muted-foreground leading-relaxed">{answer}</p>
+        </div>
       </div>
     </div>
   );

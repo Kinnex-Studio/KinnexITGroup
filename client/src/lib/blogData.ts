@@ -1,4 +1,4 @@
-import { Shield, Wifi, Cloud, Phone, Monitor, Lock, MapPin, Laptop, KeyRound } from "lucide-react";
+import { Shield, Wifi, Cloud, Phone, Monitor, Lock, MapPin, Laptop, KeyRound, Server } from "lucide-react";
 
 export interface BlogPost {
   slug: string;
@@ -674,5 +674,294 @@ We're not a franchise. We're not a national chain with a Perth "office" that's r
 - **Month-to-month** — no lock-in contracts
 
 **Ready to switch to local?** [Book a free IT assessment](/contact) — we'll review your current setup and show you what proper Perth-based support looks like.`,
+  },
+  {
+    slug: "5-signs-your-business-has-outgrown-its-it-infrastructure",
+    title: "5 Signs Your Business Has Outgrown Its IT Infrastructure",
+    excerpt: "Slow networks, constant downtime, and security gaps aren't just annoyances — they're warning signs. Here's how to tell when your IT infrastructure can no longer keep up with your business growth.",
+    category: "IT Infrastructure",
+    date: "12 July 2026",
+    readTime: "7 min read",
+    icon: Server,
+    content: `## Growth Is Good — Until Your IT Can't Keep Up
+
+Every growing business hits a point where the IT setup that worked for 5 people simply collapses under the weight of 20. The Wi-Fi that was fine for a small office now drops out during video calls. The server that handled your files comfortably is now grinding to a halt every afternoon. The "good enough" security that protected a handful of staff is now a liability with dozens of endpoints to manage.
+
+The problem is that IT infrastructure doesn't fail all at once — it degrades gradually. By the time most business owners notice, they've already lost productivity, frustrated staff, and potentially exposed sensitive data.
+
+Here are the five clearest signs that your business has outgrown its current IT setup.
+
+---
+
+## 1. Your Network Is Slower Than It Should Be
+
+**The symptom:** Staff complain about slow internet, files take forever to open from the server, video calls freeze or drop, and cloud applications feel sluggish.
+
+**What's actually happening:** Your network hardware (switches, access points, firewall) was sized for a smaller team. Consumer-grade routers and unmanaged switches can't handle 20+ devices competing for bandwidth. Your internet connection may also be undersized — a 50Mbps plan shared across 15 people leaves just 3Mbps each.
+
+**The fix:**
+- Upgrade to business-grade managed switches (Ubiquiti, Cisco Meraki, or Aruba)
+- Deploy enterprise Wi-Fi access points with proper coverage planning
+- Implement QoS (Quality of Service) to prioritise voice and video traffic
+- Upgrade your internet plan — most Perth businesses need 100-250Mbps minimum
+- Consider a secondary ISP for redundancy (NBN + 5G failover)
+
+**Cost of inaction:** A 2025 study found that network performance issues cost Australian SMBs an average of 38 minutes per employee per day in lost productivity. For a team of 15, that's nearly 10 hours of wasted time daily.
+
+---
+
+## 2. You're Experiencing Frequent Downtime
+
+**The symptom:** Systems crash, servers need rebooting weekly, applications freeze, and you've had at least one "everyone stop working" incident in the past quarter.
+
+**What's actually happening:** Aging hardware is failing. Servers older than 5 years have exponentially increasing failure rates. Hard drives, power supplies, and RAM modules degrade over time. Without proactive monitoring, these failures are unpredictable and always happen at the worst possible moment.
+
+**The fix:**
+- Implement 24/7 monitoring with predictive alerting (catch failures before they happen)
+- Replace servers older than 5 years (or migrate to cloud infrastructure)
+- Deploy redundant systems for critical services (email, files, line-of-business apps)
+- Create a documented disaster recovery plan with tested restore procedures
+- Schedule maintenance windows for updates and patches (not during business hours)
+
+**Cost of inaction:** The average cost of IT downtime for Australian SMBs is $5,600 per minute. Even a 2-hour outage costs over $670,000 when you factor in lost revenue, staff idle time, and recovery effort.
+
+---
+
+## 3. Your Security Posture Is Reactive, Not Proactive
+
+**The symptom:** You only think about security when something goes wrong. Staff use weak passwords, there's no MFA, your antivirus is consumer-grade, and you're not sure when your systems were last patched.
+
+**What's actually happening:** Security that was "good enough" for a small team becomes a critical vulnerability as you grow. More staff means more endpoints, more email accounts to phish, more credentials to manage, and more data to protect. Attackers specifically target growing businesses because they have valuable data but immature security.
+
+**The fix:**
+- Deploy enterprise endpoint protection (EDR) — not consumer antivirus
+- Implement MFA on all systems (Microsoft 365, VPN, business apps)
+- Enable automated patch management for OS and applications
+- Conduct a security assessment against the Essential Eight framework
+- Implement security awareness training for all staff
+- Deploy email filtering with anti-phishing protection
+
+**Cost of inaction:** The average cost of a data breach for Australian businesses is $4.03 million (IBM, 2025). For SMBs, a ransomware attack typically costs $250,000-$500,000 when you include ransom, recovery, downtime, and reputational damage.
+
+---
+
+## 4. You Can't Support Remote or Hybrid Workers Properly
+
+**The symptom:** Remote staff can't access files reliably, VPN is slow or drops out, there's no way to manage devices outside the office, and collaboration tools are a patchwork of personal accounts.
+
+**What's actually happening:** Your infrastructure was designed for everyone being in one office. File servers, printers, and applications are all on-premise with no remote access strategy. Staff are using personal Dropbox accounts, consumer Zoom, and unmanaged devices — creating shadow IT and security blind spots.
+
+**The fix:**
+- Migrate to Microsoft 365 or Google Workspace for cloud-native collaboration
+- Implement a proper identity solution (Azure AD / Entra ID) for single sign-on
+- Deploy device management (Intune) to secure and manage all endpoints
+- Replace VPN with Zero Trust Network Access (ZTNA) for faster, more secure remote access
+- Standardise on managed collaboration tools (Teams, SharePoint, OneDrive)
+
+**Cost of inaction:** Businesses without proper remote infrastructure report 23% higher staff turnover. In Perth's competitive job market, inability to support flexible work is increasingly a dealbreaker for top talent.
+
+---
+
+## 5. Your IT Provider Can't Keep Up Either
+
+**The symptom:** Response times are getting longer, issues take multiple follow-ups to resolve, you're being told "that's not included" more often, and strategic conversations about your IT roadmap simply don't happen.
+
+**What's actually happening:** Your IT provider may be a one-person operation that was fine when you had 5 users and basic needs. As you've grown, they haven't scaled with you. They're reactive (fix-it-when-it-breaks) rather than proactive (prevent-it-from-breaking), and they lack the expertise or tooling to manage a more complex environment.
+
+**The fix:**
+- Evaluate whether your current provider can genuinely support your growth
+- Look for a managed service provider (MSP) with documented SLAs
+- Ensure they offer proactive monitoring, not just break-fix support
+- Ask about their technology stack — proper MSPs use enterprise RMM, PSA, and documentation tools
+- Demand quarterly business reviews (QBRs) where they present recommendations
+
+---
+
+## What to Do Next
+
+If you recognised three or more of these signs, your IT infrastructure is holding your business back. The good news: modernising doesn't have to be a massive, disruptive project. A phased approach — starting with the highest-impact items — can transform your IT over 3-6 months without interrupting daily operations.
+
+**Start with a free IT assessment.** We'll audit your current infrastructure, identify the bottlenecks, and give you a prioritised roadmap with clear costs and timelines.
+
+[Book your free assessment](/contact) or call 1300 744 908.`,
+  },
+  {
+    slug: "building-a-reliable-network-infrastructure-for-growing-teams",
+    title: "Building a Reliable Network Infrastructure for Growing Teams",
+    excerpt: "A practical guide to designing business network infrastructure that scales — from switch stacks and VLAN segmentation to Wi-Fi planning and redundant internet connections.",
+    category: "IT Infrastructure",
+    date: "10 July 2026",
+    readTime: "9 min read",
+    icon: Wifi,
+    content: `## Your Network Is the Foundation of Everything
+
+Every application your team uses, every file they access, every phone call they make, and every cloud service they connect to — all of it flows through your network. When the network is solid, nobody notices it. When it's not, everything breaks.
+
+Yet network infrastructure is the most neglected part of most small business IT setups. We regularly walk into offices running on consumer-grade routers, unmanaged switches daisy-chained together, and Wi-Fi access points positioned based on where the power outlets are rather than where coverage is needed.
+
+Here's how to build a network that actually supports a growing team.
+
+---
+
+## Layer 1: Internet Connectivity
+
+### Choosing the Right Connection
+
+For a Perth business with 10-50 staff, your internet connection needs to handle:
+- Cloud applications (Microsoft 365, accounting software, CRM)
+- Voice over IP (3CX or Teams calling)
+- Video conferencing (multiple simultaneous calls)
+- File synchronisation (OneDrive, SharePoint, Dropbox)
+- General web browsing and email
+
+**Minimum recommendation:** 100/40 Mbps (NBN Business) for up to 20 users. For 20-50 users, consider 250/100 Mbps or a dedicated fibre connection.
+
+### Redundancy
+
+A single internet connection is a single point of failure. When it goes down, your entire business stops. For any business where downtime costs money (which is all of them), implement:
+
+- **Primary:** NBN Business or dedicated fibre
+- **Secondary:** 5G failover (Telstra, Optus, or dedicated 5G router)
+- **Automatic failover:** Configure your firewall to switch seamlessly when the primary drops
+
+Failover should be automatic and invisible to staff. They shouldn't need to do anything — the network just keeps working.
+
+---
+
+## Layer 2: Core Switching
+
+### Why Managed Switches Matter
+
+Consumer-grade unmanaged switches simply pass traffic — they have no intelligence, no monitoring, no segmentation capability, and no way to prioritise critical traffic. For a growing business, you need managed switches that provide:
+
+- **VLAN support** — Segment your network (voice, data, guest, IoT)
+- **QoS** — Prioritise voice and video traffic over file downloads
+- **PoE** — Power your phones and access points without separate power supplies
+- **Link aggregation** — Bond multiple ports for higher throughput to servers
+- **SNMP monitoring** — Visibility into port utilisation, errors, and performance
+
+### Recommended Brands for SMB
+
+| Brand | Best For | Price Point |
+|-------|----------|-------------|
+| **Ubiquiti UniFi** | Best value, excellent management UI | $$ |
+| **Cisco Meraki** | Cloud-managed, enterprise features | $$$$ |
+| **Aruba Instant On** | Balance of features and simplicity | $$$ |
+| **HPE/Aruba** | Enterprise reliability, stacking | $$$$ |
+
+For most Perth SMBs with 10-50 staff, we recommend **Ubiquiti UniFi** for the best balance of capability, manageability, and cost.
+
+---
+
+## Layer 3: VLAN Segmentation
+
+### Why Segment Your Network?
+
+A flat network (everything on one subnet) means:
+- A compromised device can reach everything else on the network
+- Voice traffic competes with large file transfers
+- Guest devices sit on the same network as your servers
+- IoT devices (printers, cameras, smart TVs) are attack vectors into your core network
+
+### Recommended VLAN Structure
+
+| VLAN | Purpose | Example Devices |
+|------|---------|-----------------|
+| 10 | Management | Switches, APs, UPS, firewall |
+| 20 | Corporate Data | Staff PCs, laptops |
+| 30 | Voice | Desk phones, 3CX handsets |
+| 40 | Servers | File server, application servers |
+| 50 | Guest | Visitor Wi-Fi (isolated) |
+| 60 | IoT | Printers, cameras, smart devices |
+
+Each VLAN has firewall rules controlling what can talk to what. Guests can reach the internet but nothing else. Voice traffic gets priority. IoT devices are isolated from corporate data.
+
+---
+
+## Layer 4: Wireless (Wi-Fi)
+
+### Enterprise Wi-Fi vs. Consumer Routers
+
+Consumer Wi-Fi routers are designed for a house with 5-10 devices. A business office with 30 staff — each with a laptop, phone, and possibly a tablet — means 60-90 devices competing for airtime. Consumer hardware simply cannot handle this.
+
+Enterprise Wi-Fi access points provide:
+- **Band steering** — Automatically move devices to the less congested 5GHz band
+- **Load balancing** — Distribute clients across multiple APs evenly
+- **Roaming** — Seamless handoff as staff move between areas
+- **Separate SSIDs per VLAN** — Corporate, guest, and IoT on different networks
+- **Centralised management** — Configure all APs from one dashboard
+
+### Coverage Planning
+
+Wi-Fi coverage depends on:
+- Office layout and wall materials (glass vs. brick vs. plasterboard)
+- Number of concurrent devices per area
+- Application requirements (video calls need more bandwidth than email)
+- Interference from neighbouring networks
+
+**Rule of thumb:** One enterprise AP per 30-40 devices or per 100-150m² of open office space. Reduce coverage area for dense environments or where walls attenuate signal.
+
+---
+
+## Layer 5: Firewall & Security
+
+### Next-Generation Firewall (NGFW)
+
+Your firewall is the gatekeeper between your network and the internet. A proper business firewall provides:
+
+- **Intrusion Prevention (IPS)** — Block known attack patterns
+- **Content filtering** — Block malicious and inappropriate websites
+- **Application control** — Identify and control application traffic
+- **VPN termination** — Secure remote access for staff
+- **Geo-blocking** — Block traffic from high-risk countries
+- **SSL inspection** — Decrypt and inspect encrypted traffic for threats
+
+### Recommended Firewalls for SMB
+
+- **Fortinet FortiGate** — Best overall for SMBs (40-series for 10-30 users, 60-series for 30-100)
+- **Ubiquiti Dream Machine Pro** — Good value if already using UniFi ecosystem
+- **Sophos XGS** — Strong if using Sophos endpoint protection (integrated management)
+
+---
+
+## Putting It All Together
+
+A properly designed network for a 20-person Perth office looks like:
+
+1. **Internet:** 100/40 NBN Business + 5G failover
+2. **Firewall:** FortiGate 40F or UniFi Dream Machine Pro
+3. **Core switch:** UniFi Pro 48-port PoE managed switch
+4. **Wi-Fi:** 3-4 UniFi U6 Pro access points (ceiling-mounted)
+5. **VLANs:** Corporate, Voice, Guest, IoT, Management
+6. **Monitoring:** 24/7 SNMP monitoring with alerting
+
+**Total hardware cost:** $4,000-$8,000 depending on scale
+**Expected lifespan:** 5-7 years before refresh
+**Monthly management:** Included in Kinnex managed IT plans
+
+---
+
+## Common Mistakes We See
+
+1. **Daisy-chaining consumer switches** — Creates bottlenecks and single points of failure
+2. **No VLAN segmentation** — One compromised device threatens everything
+3. **Wi-Fi APs on desks** — Should be ceiling-mounted for proper coverage patterns
+4. **No redundant internet** — Single ISP means single point of failure
+5. **No documentation** — Nobody knows the network topology, passwords, or configuration
+6. **Set and forget** — Firmware never updated, no monitoring, no capacity planning
+
+---
+
+## How Kinnex IT Group Approaches Network Projects
+
+1. **Site survey** — We physically inspect your space, measure signal, and map requirements
+2. **Design** — Detailed network diagram with VLAN plan, IP addressing, and hardware spec
+3. **Procurement** — We source hardware at trade pricing and handle warranty
+4. **Installation** — Professional cabling, rack mounting, and configuration
+5. **Testing** — Full coverage validation, speed testing, and failover verification
+6. **Documentation** — Complete network documentation for ongoing management
+7. **Monitoring** — 24/7 monitoring with proactive alerting and quarterly reviews
+
+**Ready to upgrade your network?** [Book a free site survey](/contact) — we'll assess your current setup and design a network that grows with your business.`,
   },
 ];
