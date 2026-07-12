@@ -8,8 +8,18 @@ import { Checkbox } from "@/components/ui/checkbox";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
-import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle, Paperclip, X, FileText } from "lucide-react";
 import { toast } from "sonner";
+
+// Extend window for reCAPTCHA
+declare global {
+  interface Window {
+    grecaptcha: {
+      ready: (cb: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
 
 interface FormErrors {
   name?: string;
@@ -20,6 +30,14 @@ interface FormErrors {
 }
 
 const MESSAGE_MAX_LENGTH = 500;
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_FILE_TYPES = [
+  "image/png", "image/jpeg", "image/gif", "image/webp",
+  "application/pdf",
+  "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "text/plain", "text/csv",
+];
+const ALLOWED_EXTENSIONS = ".png, .jpg, .jpeg, .gif, .webp, .pdf, .doc, .docx, .txt, .csv";
 
 /** Format Australian phone number as user types: 04XX XXX XXX or (0X) XXXX XXXX */
 function formatPhoneNumber(value: string): string {
@@ -78,6 +96,30 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
   const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string | undefined>();
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > MAX_FILE_SIZE) {
+      setFileError(`File is too large (${(file.size / 1024 / 1024).toFixed(1)}MB). Maximum size is 5MB.`);
+      setAttachedFile(null);
+      return;
+    }
+    if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+      setFileError(`File type not supported. Allowed: ${ALLOWED_EXTENSIONS}`);
+      setAttachedFile(null);
+      return;
+    }
+    setFileError(undefined);
+    setAttachedFile(file);
+  };
+
+  const removeFile = () => {
+    setAttachedFile(null);
+    setFileError(undefined);
+  };
 
   const validateField = useCallback((field: string, value: string, contactMethodOverride?: string): string | undefined => {
     const currentContactMethod = contactMethodOverride ?? formData.contactMethod;
@@ -173,13 +215,30 @@ export default function Contact() {
 
     setStatus("submitting");
 
-    // Simulate network request (replace with actual API call when backend is wired)
+    // Generate reCAPTCHA v3 token
+    let recaptchaToken = "";
     try {
+      if (window.grecaptcha) {
+        recaptchaToken = await window.grecaptcha.execute(
+          "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+          { action: "contact_submit" }
+        );
+      }
+    } catch (err) {
+      console.warn("reCAPTCHA token generation failed:", err);
+    }
+
+    // Simulate network request (replace with actual API call when backend is wired)
+    // When wired, include recaptchaToken and attachedFile in the FormData payload
+    try {
+      console.log("reCAPTCHA token acquired:", recaptchaToken ? "yes" : "no");
       await new Promise((resolve) => setTimeout(resolve, 1800));
 
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
       setPrivacyConsent(false);
+      setAttachedFile(null);
+      setFileError(undefined);
       setTouched({});
       setErrors({});
 
@@ -414,6 +473,62 @@ export default function Contact() {
                       {formData.message.length} / {MESSAGE_MAX_LENGTH}
                     </p>
                   </div>
+                </div>
+
+                {/* File Upload */}
+                <div>
+                  <label className="text-sm font-medium text-foreground/80 mb-2 block">
+                    Attach a file <span className="text-muted-foreground font-normal">(optional, max 5MB)</span>
+                  </label>
+                  <div className="relative">
+                    {!attachedFile ? (
+                      <label
+                        className={`flex items-center gap-3 px-4 py-3 border border-dashed rounded-lg cursor-pointer transition-all duration-200 hover:border-teal/50 hover:bg-teal/5 ${
+                          fileError ? "border-red-500/70 bg-red-500/5" : "border-border"
+                        } ${status === "submitting" ? "opacity-50 pointer-events-none" : ""}`}
+                      >
+                        <Paperclip className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-sm text-muted-foreground">
+                          Click to attach a screenshot or document
+                        </span>
+                        <input
+                          type="file"
+                          className="sr-only"
+                          accept={ALLOWED_EXTENSIONS}
+                          onChange={handleFileChange}
+                          disabled={status === "submitting"}
+                        />
+                      </label>
+                    ) : (
+                      <div className="flex items-center gap-3 px-4 py-3 border border-teal/40 rounded-lg bg-teal/5">
+                        <FileText className="w-4 h-4 text-teal flex-shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm text-foreground truncate">{attachedFile.name}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {(attachedFile.size / 1024).toFixed(0)} KB
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={removeFile}
+                          className="p-1 rounded hover:bg-red-500/10 transition-colors"
+                          aria-label="Remove file"
+                          disabled={status === "submitting"}
+                        >
+                          <X className="w-4 h-4 text-red-400" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                  {fileError && (
+                    <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" />
+                      {fileError}
+                    </p>
+                  )}
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    Supported: PNG, JPG, GIF, WebP, PDF, DOC, DOCX, TXT, CSV
+                  </p>
                 </div>
 
                 {/* Privacy Consent Checkbox */}
