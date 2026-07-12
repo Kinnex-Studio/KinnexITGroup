@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import { Shield, Users, Clock, Award, ArrowRight } from "lucide-react";
 
@@ -9,6 +10,11 @@ export default function About() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <SEO
+        title="About Us"
+        description="Meet the team behind Kinnex IT Group. 20+ years of hands-on IT experience serving Perth businesses with transparent, reliable managed IT support."
+        canonical="/about"
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 relative">

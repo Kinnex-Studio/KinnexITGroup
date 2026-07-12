@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO, { localBusinessSchema, organizationSchema } from "@/components/SEO";
 import { NetworkPulseHero, NetworkPulseBackground } from "@/components/NetworkPulse";
 import {
   Shield,
@@ -46,6 +47,13 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        canonical="/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@graph": [localBusinessSchema, organizationSchema],
+        }}
+      />
       <Navbar />
 
       {/* Hero Section */}

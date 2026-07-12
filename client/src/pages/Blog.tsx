@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import { Calendar, Clock, ArrowRight, Tag, Search, X } from "lucide-react";
 import { blogPosts } from "@/lib/blogData";
@@ -37,6 +38,11 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <SEO
+        title="Blog"
+        description="IT insights, cybersecurity tips, and technology guides for Perth businesses. Stay informed with the Kinnex IT Group blog."
+        canonical="/blog"
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-8 md:pt-40 md:pb-12 relative">

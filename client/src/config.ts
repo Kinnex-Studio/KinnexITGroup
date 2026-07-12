@@ -29,4 +29,8 @@ export const config = {
   recaptcha: {
     siteKey: import.meta.env.VITE_RECAPTCHA_SITE_KEY || "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
   },
+  calendly: {
+    username: import.meta.env.VITE_CALENDLY_USERNAME || "kinnex-it-group",
+    eventSlug: import.meta.env.VITE_CALENDLY_EVENT || "30min-discovery",
+  },
 } as const;

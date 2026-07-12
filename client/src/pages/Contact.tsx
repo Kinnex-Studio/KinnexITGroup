@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +12,7 @@ import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, AlertCircle, P
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 import { config } from "@/config";
+import SEO from "@/components/SEO";
 
 // Extend window for reCAPTCHA
 declare global {
@@ -84,16 +85,50 @@ const messagePlaceholders: Record<string, string> = {
 };
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    serviceType: "",
-    contactMethod: "email",
-    message: "",
+  // Load saved draft from localStorage on mount
+  const DRAFT_KEY = "kinnex_contact_draft";
+  const getInitialFormData = () => {
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          name: parsed.name || "",
+          email: parsed.email || "",
+          phone: parsed.phone || "",
+          company: parsed.company || "",
+          serviceType: parsed.serviceType || "",
+          contactMethod: parsed.contactMethod || "email",
+          message: parsed.message || "",
+        };
+      }
+    } catch {}
+    return { name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" };
+  };
+
+  const [formData, setFormData] = useState(getInitialFormData);
+  const [draftRestored, setDraftRestored] = useState(() => {
+    try { return !!localStorage.getItem(DRAFT_KEY); } catch { return false; }
   });
   const [errors, setErrors] = useState<FormErrors>({});
+
+  // Auto-save draft to localStorage on form data changes (debounced)
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      const hasContent = Object.values(formData).some((v) => v && v !== "email");
+      if (hasContent) {
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(formData)); } catch {}
+      }
+    }, 800);
+    return () => { if (saveTimerRef.current) clearTimeout(saveTimerRef.current); };
+  }, [formData]);
+
+  const clearDraft = () => {
+    try { localStorage.removeItem(DRAFT_KEY); } catch {}
+    setDraftRestored(false);
+  };
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
@@ -293,6 +328,7 @@ export default function Contact() {
       setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
       setPrivacyConsent(false);
       setAttachedFile(null);
+      clearDraft();
       setFileError(undefined);
       setFilePreview(null);
       setTouched({});
@@ -323,6 +359,18 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <SEO
+        title="Contact Us"
+        description="Get in touch with Kinnex IT Group. Call 1300 744 908, email hello@kinnexitgroup.com.au, or book a free 30-minute consultation. Perth-based IT support."
+        canonical="/contact"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact Kinnex IT Group",
+          description: "Get in touch for managed IT support in Perth.",
+          url: "https://kinnexitgroup.com.au/contact",
+        }}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 relative">
@@ -345,6 +393,27 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
             {/* Form */}
             <div className="lg:col-span-3">
+              {/* Draft restored banner */}
+              {draftRestored && status === "idle" && (
+                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-teal/5 border border-teal/20 mb-2 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="flex items-center gap-2">
+                    <svg className="w-4 h-4 text-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-sm text-teal/90">Draft restored from your last visit</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearDraft();
+                      setFormData({ name: "", email: "", phone: "", company: "", serviceType: "", contactMethod: "email", message: "" });
+                    }}
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                  >
+                    Clear draft
+                  </button>
+                </div>
+              )}
               <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div id="field-name">
@@ -806,7 +875,28 @@ export default function Contact() {
                   Existing managed clients have 24/7 access to our emergency support line for critical issues.
                 </p>
                 <p className="text-teal font-medium text-sm">
-                  Managed clients: Check your welcome pack for the emergency number.
+              Managed clients: Check your welcome pack for the emergency number.
+                </p>
+              </div>
+
+              {/* Calendly Booking Widget */}
+              <div className="rounded-xl border border-border/60 bg-card/50 backdrop-blur-sm p-6">
+                <h3 className="font-display font-semibold text-lg text-white mb-2">Book a Free Consultation</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Schedule a 30-minute discovery call. We'll review your setup and show you exactly how we can help.
+                </p>
+                <div className="rounded-lg overflow-hidden border border-border/40 bg-background">
+                  <iframe
+                    src={`https://calendly.com/${config.calendly.username}/${config.calendly.eventSlug}?hide_gdpr_banner=1&background_color=0a0f1a&text_color=e2e8f0&primary_color=2dd4bf`}
+                    width="100%"
+                    height="380"
+                    frameBorder="0"
+                    title="Schedule a consultation with Kinnex IT Group"
+                    className="min-h-[380px]"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-3 text-center">
+                  Free, no-obligation consultation · 30 minutes · Online or in-person
                 </p>
               </div>
             </div>

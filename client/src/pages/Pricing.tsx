@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import { CheckCircle, X, ArrowRight, Phone, Info, Zap } from "lucide-react";
 import { useState } from "react";
@@ -174,6 +175,11 @@ export default function Pricing() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <SEO
+        title="Pricing"
+        description="Transparent IT support pricing for Perth businesses. Plans from $110/user/month. No hidden fees, no lock-in contracts. Managed IT, cybersecurity, and phone systems."
+        canonical="/pricing"
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 relative">

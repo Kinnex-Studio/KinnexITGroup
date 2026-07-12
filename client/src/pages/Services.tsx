@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO, { serviceSchema } from "@/components/SEO";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import {
   Shield,
@@ -193,6 +194,12 @@ export default function Services() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <SEO
+        title="IT Services"
+        description="Comprehensive managed IT services for Perth businesses. Cybersecurity, 3CX phone systems, network infrastructure, cloud solutions, and 24/7 support."
+        canonical="/services"
+        jsonLd={serviceSchema("Managed IT Services", "Comprehensive managed IT services including cybersecurity, phone systems, network infrastructure, and cloud solutions for Perth businesses.")}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 relative">

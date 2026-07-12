@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { NetworkPulseBackground } from "@/components/NetworkPulse";
 import {
   Phone,
@@ -195,6 +196,11 @@ export default function Industries() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <SEO
+        title="Industries"
+        description="Industry-specific IT solutions for healthcare, financial services, legal, construction, and more. Compliance-ready managed IT support in Perth."
+        canonical="/industries"
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 relative">
