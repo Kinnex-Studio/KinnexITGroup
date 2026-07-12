@@ -17,7 +17,49 @@ import {
   Award,
   ArrowRight,
   CheckCircle,
+  ChevronDown,
 } from "lucide-react";
+import { useState } from "react";
+
+const faqs = [
+  {
+    question: "How quickly can you respond to IT issues?",
+    answer: "Our managed clients on the Complete and Secure plans receive priority SLA response times of under 1 hour and 30 minutes respectively. Essential plan clients receive responses within 4 hours. For emergencies outside business hours, our 24/7 monitoring detects critical issues and escalates automatically.",
+  },
+  {
+    question: "Do you lock clients into long-term contracts?",
+    answer: "No. All our managed IT plans are month-to-month with no lock-in contracts. We believe in earning your business every month through reliable service — not trapping you with fine print. You can scale up, scale down, or leave with 30 days' notice.",
+  },
+  {
+    question: "What areas in Perth do you service?",
+    answer: "We provide onsite support across the entire Perth metropolitan area, from Joondalup to Mandurah and east to Midland. Remote support is available Australia-wide. For regional WA clients, we offer scheduled site visits and priority remote assistance.",
+  },
+  {
+    question: "Can you help us meet Essential Eight compliance?",
+    answer: "Absolutely. Essential Eight alignment is built into our Complete and Secure plans. We assess your current maturity level across all eight controls, implement the required changes (MFA, patching, application control, backups, etc.), and provide ongoing compliance reporting for auditors and cyber insurance applications.",
+  },
+  {
+    question: "What happens during onboarding?",
+    answer: "Onboarding typically takes 2-4 weeks. We audit your current environment, document all systems and credentials, deploy our monitoring and security tools, configure backups, and set up your team with our helpdesk. You'll receive a welcome pack with emergency contacts, support procedures, and your dedicated account details.",
+  },
+  {
+    question: "Do you support Mac and Linux, or just Windows?",
+    answer: "We support all three. Our monitoring and management tools cover Windows, macOS, and Linux endpoints. Whether your team uses MacBooks, Windows PCs, or a mix of both, we manage them all under one plan with consistent security policies.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 
 function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,15 +86,37 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
   );
 }
 
+function FAQItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-border/50 rounded-lg overflow-hidden bg-navy-surface/30 hover:border-teal/20 transition-colors">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-6 py-4 text-left"
+      >
+        <span className="font-medium text-white pr-4">{question}</span>
+        <ChevronDown
+          className={`w-5 h-5 text-teal shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-out ${open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
+      >
+        <p className="px-6 pb-4 text-muted-foreground leading-relaxed">{answer}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
         canonical="/"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@graph": [localBusinessSchema, organizationSchema],
-        }}
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@graph": [localBusinessSchema, organizationSchema, faqSchema],
+      }}
       />
       <Navbar />
 
@@ -355,6 +419,39 @@ export default function Home() {
                   </div>
                 </a>
               ))}
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-navy-surface/20">
+        <div className="container">
+          <AnimatedSection>
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-12">
+                <span className="text-teal text-sm font-semibold uppercase tracking-wider">Common Questions</span>
+                <h2 className="font-display font-bold text-3xl md:text-4xl text-white mt-3 mb-4">
+                  Frequently asked questions
+                </h2>
+                <p className="text-muted-foreground text-lg">
+                  Straight answers to the questions we hear most from Perth businesses.
+                </p>
+              </div>
+              <div className="space-y-3">
+                {faqs.map((faq, i) => (
+                  <FAQItem key={i} question={faq.question} answer={faq.answer} />
+                ))}
+              </div>
+              <div className="text-center mt-10">
+                <p className="text-muted-foreground text-sm mb-4">Still have questions?</p>
+                <Button variant="outline" className="border-teal/30 text-teal hover:bg-teal/10" asChild>
+                  <Link href="/contact">
+                    Talk to our team
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                </Button>
+              </div>
             </div>
           </AnimatedSection>
         </div>
