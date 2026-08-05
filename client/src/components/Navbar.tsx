@@ -35,7 +35,7 @@ export default function Navbar() {
       <nav className="container flex items-center justify-between h-16 md:h-20">
         <Link href="/" className="flex items-center gap-3">
           <img
-            src="/images/kinnex-icon-white.png"
+            src="/logo.png"
             alt="Kinnex IT Group"
             className="h-10 md:h-12 w-auto"
           />
