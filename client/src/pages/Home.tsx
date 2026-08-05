@@ -144,7 +144,7 @@ export default function Home() {
         {/* Background */}
         <div className="absolute inset-0">
           <img
-            src="/manus-storage/hero-bg_09e9583e.png"
+            src="/images/hero-bg.png"
             alt=""
             className="w-full h-full object-cover opacity-40"
           />
@@ -234,7 +234,7 @@ export default function Home() {
                 icon: Monitor,
                 title: "Managed IT Support",
                 desc: "Proactive monitoring, helpdesk, and onsite support. We become your IT department.",
-                image: "/manus-storage/services-cybersecurity_7776ff70.png",
+                image: "/images/services-cybersecurity.png",
               },
               {
                 icon: Shield,
@@ -246,13 +246,13 @@ export default function Home() {
                 icon: Phone,
                 title: "3CX Phone Systems",
                 desc: "Enterprise VoIP without the enterprise price. Setup, hosting, and ongoing management.",
-                image: "/manus-storage/services-voip_81658111.png",
+                image: "/images/services-voip.png",
               },
               {
                 icon: Wifi,
                 title: "Network & WiFi",
                 desc: "Site surveys, structured cabling, Ubiquiti/Meraki deployments, and ongoing management.",
-                image: "/manus-storage/services-network_8fe1e218.png",
+                image: "/images/services-network.png",
               },
               {
                 icon: Globe,
