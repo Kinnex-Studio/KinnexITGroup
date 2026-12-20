@@ -115,7 +115,7 @@ export const localBusinessSchema = {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "08:00",
-    closes: "17:30",
+    closes: "18:00",
   },
   priceRange: "$$",
   areaServed: {

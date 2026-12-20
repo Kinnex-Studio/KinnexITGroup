@@ -825,7 +825,7 @@ export default function Contact() {
                         Message sent successfully
                       </h3>
                       <p className="text-sm text-muted-foreground max-w-sm animate-in fade-in slide-in-from-bottom-2 duration-500" style={{ animationDelay: "500ms", animationFillMode: "backwards" }}>
-                        Thanks for reaching out. We typically respond within 2–4 business hours during AWST office hours (Mon–Fri 8am–5:30pm).
+                        Thanks for reaching out. We typically respond within 2–4 business hours during AWST office hours (Mon–Fri 8am–6pm).
                       </p>
                     </div>
                   </div>
@@ -863,7 +863,7 @@ export default function Contact() {
                     <Clock className="w-5 h-5 text-teal" />
                     <div>
                       <p className="text-sm text-muted-foreground">Business Hours</p>
-                      <p className="text-white font-medium">Mon-Fri 8am - 5:30pm AWST</p>
+                      <p className="text-white font-medium">Mon-Fri 8am - 6pm AWST</p>
                     </div>
                   </div>
                 </div>
